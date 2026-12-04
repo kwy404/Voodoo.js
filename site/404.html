@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <!-- GitHub Pages serves this file for a missing path at any depth, so every
          relative URL below resolves against the site root through <base>. The
          script swaps the base for "/" when the site is served from a root of
@@ -17,7 +18,9 @@
           var r = document.documentElement;
           if (t === 'light' || t === 'dark') {
             r.setAttribute('data-theme', t);
-            r.style.colorScheme = t;
+            r.style.colorScheme = 'only ' + t;
+            var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+            if (schemeMeta) schemeMeta.content = 'only ' + t;
           } else if (t === 'system') {
             r.removeAttribute('data-theme');
           }
@@ -35,7 +38,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css" />
-    <link rel="stylesheet" href="assets/site.css?v=4d69c16f" />
+    <link rel="stylesheet" href="assets/site.css?v=1a95e390" />
     <script src="assets/seasons.js?v=e81f3ce5" defer></script>
   </head>
 

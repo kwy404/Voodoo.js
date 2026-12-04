@@ -21,7 +21,7 @@
    * server. There is nothing left to keep in sync.
    */
   var SCRIPT_URL = document.currentScript.src;
-  var RUNTIME = new URL('../voodoo.full.min.js?v=5740e7a9', SCRIPT_URL).href;
+  var RUNTIME = new URL('../voodoo.full.min.js?v=915dea6f', SCRIPT_URL).href;
   var VUDU_ERROR = new URL('brand/vudu/vudu-error.svg', SCRIPT_URL).href;
   var VUDU_THINKING = new URL('brand/vudu/vudu-thinking.svg', SCRIPT_URL).href;
 
@@ -417,10 +417,14 @@
     var root = document.documentElement;
     if (t === 'light' || t === 'dark') {
       root.setAttribute('data-theme', t);
-      root.style.colorScheme = t;
+      root.style.colorScheme = 'only ' + t;
+      var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+      if (schemeMeta) schemeMeta.content = 'only ' + t;
     } else if (t === 'system' || t === null) {
       root.removeAttribute('data-theme');
       root.style.colorScheme = '';
+      var schemeReset = document.querySelector('meta[name="color-scheme"]');
+      if (schemeReset) schemeReset.content = 'light dark';
     }
     syncTheme();
   });
@@ -590,7 +594,7 @@
     return (
       '(function(){var R=' + run + ',root=document.documentElement,box=null;' +
       'addEventListener("message",function(e){var d=e.data;if(d&&d.pg==="theme"){' +
-      'root.setAttribute("data-theme",d.theme);root.style.colorScheme=d.theme;}});' +
+      'root.setAttribute("data-theme",d.theme);root.style.colorScheme="only "+d.theme;}});' +
       'var seen={};window.__pgError=function(msg){msg=String(msg||"Unknown error");' +
       'if(seen[msg])return;seen[msg]=1;' +
       'try{parent.postMessage({pg:"error",run:R,message:msg},"*")}catch(x){}' +

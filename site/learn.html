@@ -3,7 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script>(function(){try{var t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t);var r=document.documentElement;if(t==='light'||t==='dark'){r.setAttribute('data-theme',t);r.style.colorScheme=t}else if(t==='system')r.removeAttribute('data-theme')}catch(e){}})();</script>
+    <meta name="color-scheme" content="light dark" />
+    <script>(function(){try{var t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t);var r=document.documentElement;if(t==='light'||t==='dark'){r.setAttribute('data-theme',t);r.style.colorScheme='only '+t;var m=document.querySelector('meta[name=color-scheme]');if(m)m.content='only '+t}else if(t==='system')r.removeAttribute('data-theme')}catch(e){}})();</script>
 
     <title>Learn Voodoo.js in 10 minutes: an interactive lesson</title>
     <meta
@@ -44,7 +45,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css" />
-    <link rel="stylesheet" href="assets/site.css?v=4d69c16f" />
+    <link rel="stylesheet" href="assets/site.css?v=1a95e390" />
     <link rel="stylesheet" href="assets/learn.css?v=06c5f18b" />
     <script src="assets/seasons.js?v=e81f3ce5" defer></script>
   </head>

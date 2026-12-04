@@ -17,7 +17,9 @@
       var r = document.documentElement;
       if (t === 'light' || t === 'dark') {
         r.setAttribute('data-theme', t);
-        r.style.colorScheme = t;
+        r.style.colorScheme = 'only ' + t;
+        var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+        if (schemeMeta) schemeMeta.content = 'only ' + t;
       } else if (t === 'system') {
         r.removeAttribute('data-theme');
       }

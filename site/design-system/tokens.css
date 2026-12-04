@@ -381,3 +381,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { color-scheme: dark; }
 }
+
+/* Forced dark browsers repaint a page that does not opt out: `only` forbids it
+   once the visitor has picked a theme. */
+:root[data-theme="light"] {
+  color-scheme: only light !important;
+}
+:root[data-theme="dark"] {
+  color-scheme: only dark !important;
+}

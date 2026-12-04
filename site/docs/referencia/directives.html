@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark" />
 <!-- The visitor's theme, before the first paint. Same key and values as
      V.theme, so every page of the site agrees; see guia/tema-e-paleta. -->
-<script>(function(){try{var t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t);var r=document.documentElement;if(t==='light'||t==='dark'){r.setAttribute('data-theme',t);r.style.colorScheme=t}else if(t==='system')r.removeAttribute('data-theme')}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t);var r=document.documentElement;if(t==='light'||t==='dark'){r.setAttribute('data-theme',t);r.style.colorScheme='only '+t;var m=document.querySelector('meta[name=color-scheme]');if(m)m.content='only '+t}else if(t==='system')r.removeAttribute('data-theme')}catch(e){}})();</script>
 <title>Directives by category · Voodoo.js documentation</title>
 <meta name="description" content="Every directive, grouped by category.">
 <link rel="canonical" href="https://kwy404.github.io/Voodoo.js/docs/referencia/directives">
@@ -14,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
-<link rel="stylesheet" href="../../assets/site.css?v=4d69c16f">
+<link rel="stylesheet" href="../../assets/site.css?v=1a95e390">
 <link rel="stylesheet" href="../assets/docs.css?v=b6184ccd">
 </head>
 <body>
@@ -278,6 +279,6 @@
 
 </article>
 
-<script src="../assets/docs.js?v=ea910bd5"></script>
+<script src="../assets/docs.js?v=bce0245d"></script>
 </body>
 </html>

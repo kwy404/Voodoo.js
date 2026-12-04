@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 
 <!-- The visitor's theme, before the first paint. The library restores it
      too, but only once the deferred bundle has run, which is after the page
@@ -17,7 +18,9 @@
       var r = document.documentElement;
       if (t === 'light' || t === 'dark') {
         r.setAttribute('data-theme', t);
-        r.style.colorScheme = t;
+        r.style.colorScheme = 'only ' + t;
+        var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+        if (schemeMeta) schemeMeta.content = 'only ' + t;
       } else if (t === 'system') {
         r.removeAttribute('data-theme');
       }
@@ -1930,10 +1933,14 @@ cast("#app", () =&gt; `
   function pintarEscolha(tema) {
     if (tema === "light" || tema === "dark") {
       raiz.setAttribute("data-theme", tema);
-      raiz.style.colorScheme = tema;
+      raiz.style.colorScheme = 'only ' + tema;
+      var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+      if (schemeMeta) schemeMeta.content = 'only ' + tema;
     } else if (tema === "system") {
       raiz.removeAttribute("data-theme");
       raiz.style.colorScheme = "";
+      var schemeReset = document.querySelector('meta[name="color-scheme"]');
+      if (schemeReset) schemeReset.content = 'light dark';
     }
     pintarBotaoTema();
   }

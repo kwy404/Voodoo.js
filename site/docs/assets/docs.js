@@ -153,7 +153,7 @@
     })();
 
   var RAIZ = new URL('../', esteScript.src); // .../site/docs/
-  var RUNTIME = new URL('../voodoo.full.min.js?v=5740e7a9', RAIZ).href; // .../site/voodoo.full.min.js
+  var RUNTIME = new URL('../voodoo.full.min.js?v=915dea6f', RAIZ).href; // .../site/voodoo.full.min.js
 
   // One level above the documentation is the site itself. Resolving it from
   // the script URL rather than from location means the links work the same
@@ -345,9 +345,13 @@
     if (modo === 'system') {
       raiz.removeAttribute('data-theme');
       raiz.style.colorScheme = '';
+      var schemeReset = document.querySelector('meta[name="color-scheme"]');
+      if (schemeReset) schemeReset.content = 'light dark';
     } else {
       raiz.setAttribute('data-theme', modo);
-      raiz.style.colorScheme = modo;
+      raiz.style.colorScheme = 'only ' + modo;
+      var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+      if (schemeMeta) schemeMeta.content = 'only ' + modo;
     }
   }
 

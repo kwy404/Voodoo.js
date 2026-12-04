@@ -648,3 +648,16 @@ html:root {
     transition: none;
   }
 }
+
+/* -------------------------------------------------------------------------
+   Forced dark browsers. Opera GX "Force dark pages", Chromium Auto Dark Mode
+   and Samsung Internet repaint any page that does not opt out, so the light
+   theme turned gray with white text. `only` forbids that once a theme is set,
+   and !important wins over a plain value an older library writes inline.
+   ------------------------------------------------------------------------- */
+:root[data-theme='light'] {
+  color-scheme: only light !important;
+}
+:root[data-theme='dark'] {
+  color-scheme: only dark !important;
+}
