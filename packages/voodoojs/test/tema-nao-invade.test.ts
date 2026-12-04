@@ -85,19 +85,19 @@ describe('once the visitor picks a theme', () => {
   it('dark is applied', () => {
     theme.set('dark');
     expect(root().getAttribute('data-theme')).toBe('dark');
-    expect(root().style.colorScheme).toBe('dark');
+    expect(root().style.colorScheme).toBe('only dark');
   });
 
   it('light is applied even though the system is dark', () => {
     theme.set('light');
     expect(root().getAttribute('data-theme')).toBe('light');
-    expect(root().style.colorScheme).toBe('light');
+    expect(root().style.colorScheme).toBe('only light');
   });
 
   it('choosing "system" is itself a choice, so it follows the system', () => {
     theme.set('system');
     expect(root().getAttribute('data-theme')).toBeNull();
-    expect(root().style.colorScheme).toBe('dark');
+    expect(root().style.colorScheme).toBe('only dark');
   });
 
   it('the choice survives a reload, which is the point of storing it', () => {
@@ -107,7 +107,7 @@ describe('once the visitor picks a theme', () => {
 
     theme.init();
     expect(root().getAttribute('data-theme')).toBe('dark');
-    expect(root().style.colorScheme).toBe('dark');
+    expect(root().style.colorScheme).toBe('only dark');
   });
 
   it('toggle flips and keeps applying', () => {
@@ -144,7 +144,7 @@ describe('where localStorage is unavailable', () => {
     breakStorage();
     theme.set('dark');
     expect(root().getAttribute('data-theme')).toBe('dark');
-    expect(root().style.colorScheme).toBe('dark');
+    expect(root().style.colorScheme).toBe('only dark');
   });
 
   it('toggle keeps working, and keeps alternating', () => {
@@ -379,7 +379,7 @@ describe('a page that starts the library itself', () => {
 
     // The whole point: light survives a reload on a dark machine.
     expect(root().getAttribute('data-theme')).toBe('light');
-    expect(root().style.colorScheme).toBe('light');
+    expect(root().style.colorScheme).toBe('only light');
   });
 
   it('the same for a visitor who chose dark', async () => {
@@ -392,7 +392,7 @@ describe('a page that starts the library itself', () => {
     bootstrap(fakeV());
 
     expect(root().getAttribute('data-theme')).toBe('dark');
-    expect(root().style.colorScheme).toBe('dark');
+    expect(root().style.colorScheme).toBe('only dark');
   });
 
   it('and an automatic page is not disturbed by the move', async () => {

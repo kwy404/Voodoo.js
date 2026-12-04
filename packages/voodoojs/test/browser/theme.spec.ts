@@ -73,7 +73,7 @@ test('on system, a change of the operating system reaches the page and the butto
   await expect(page.locator('#toggle')).toHaveAttribute('aria-label', 'Switch to light theme');
   await expect(page.locator('#resolved')).toHaveText('dark');
   expect(await computed(page, 'body', 'background-color')).toBe(BLACK);
-  expect(await page.evaluate(() => document.documentElement.style.colorScheme)).toBe('dark');
+  expect(await page.evaluate(() => document.documentElement.style.colorScheme)).toMatch(/^(only dark|dark only)$/);
 });
 
 test('a page nobody configured still updates its toggle when the system changes', async ({

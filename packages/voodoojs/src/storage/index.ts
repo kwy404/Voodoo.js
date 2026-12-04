@@ -395,7 +395,15 @@ export const theme = {
     const root = document.documentElement;
     if (value === 'system') root.removeAttribute('data-theme');
     else root.setAttribute('data-theme', value);
-    root.style.colorScheme = this.resolved;
+    // `only` forbids the browser from repainting the page with its own scheme.
+    // Without it, Opera GX "Force dark pages", Chromium Auto Dark Mode and
+    // Samsung Internet darken a page the visitor just switched to light, and
+    // the toggle looks broken. A `<meta name="color-scheme">` in the page says
+    // the same thing to the browser, so it has to agree.
+    const scheme = `only ${this.resolved}`;
+    root.style.colorScheme = scheme;
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) meta.setAttribute('content', scheme);
     notifyTheme();
   },
 

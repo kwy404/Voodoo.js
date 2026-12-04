@@ -185,7 +185,7 @@ describe('three states', () => {
     expect(theme.chosen).toBe(true);
     expect(root().getAttribute('data-theme')).toBeNull();
     expect(theme.resolved).toBe('dark');
-    expect(root().style.colorScheme).toBe('dark');
+    expect(root().style.colorScheme).toBe('only dark');
   });
 
   it('cycle() walks system, light, dark and back', async () => {
@@ -215,14 +215,14 @@ describe('the operating system changes while the page is open', () => {
     const { theme } = await freshStorage();
     theme.init();
     theme.set('system');
-    expect(root().style.colorScheme).toBe('light');
+    expect(root().style.colorScheme).toBe('only light');
 
     const seen: string[] = [];
     document.addEventListener('voodoo:theme', (e) => seen.push((e as CustomEvent).detail.resolved));
     system.switchTo(true);
 
     expect(theme.resolved).toBe('dark');
-    expect(root().style.colorScheme).toBe('dark');
+    expect(root().style.colorScheme).toBe('only dark');
     expect(root().getAttribute('data-theme')).toBeNull();
     expect(seen).toContain('dark');
   });
@@ -253,7 +253,7 @@ describe('the operating system changes while the page is open', () => {
     system.switchTo(true);
     expect(theme.resolved).toBe('light');
     expect(root().getAttribute('data-theme')).toBe('light');
-    expect(root().style.colorScheme).toBe('light');
+    expect(root().style.colorScheme).toBe('only light');
   });
 
   it('works on browsers that only have addListener', async () => {
@@ -262,7 +262,7 @@ describe('the operating system changes while the page is open', () => {
     theme.init();
     theme.set('system');
     system.switchTo(true);
-    expect(root().style.colorScheme).toBe('dark');
+    expect(root().style.colorScheme).toBe('only dark');
   });
 
   it('init() attaches its listeners once, however often it is called', async () => {
