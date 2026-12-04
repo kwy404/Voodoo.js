@@ -31,6 +31,7 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../design-system/voodoo-ui.css">
 <script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.0/dist/voodoo.full.min.js" data-manual defer></script>
+<script src="../../design-system/listbox.js" defer></script>
 <style>
   body { background: var(--v-color-bg); min-height: 100vh; }
 
@@ -178,13 +179,14 @@
 
       <div class="lj-filtro-grupo">
         <p class="lj-filtro-titulo">Preco ate { precoFormatado }</p>
-        <input class="lj-faixa" type="range" min="50" max="1200" step="50"
-               v-model.number="precoMaximo" aria-label="Preco maximo">
+        <input class="lj-faixa v-range" type="range" min="50" max="1200" step="50"
+               v-model.number="precoMaximo" aria-label="Preco maximo"
+               :style="{ '--fill': ((precoMaximo - 50) / 11.5) + '%' }">
       </div>
 
       <div class="lj-filtro-grupo">
         <p class="lj-filtro-titulo">Ordenar por</p>
-        <select class="v-select" v-model="ordem" aria-label="Ordenar">
+        <select v-listbox class="v-select" v-model="ordem" aria-label="Ordenar">
           <option value="relevancia">Mais relevantes</option>
           <option value="menor">Menor preco</option>
           <option value="maior">Maior preco</option>

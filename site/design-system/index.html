@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="reset.css">
 <link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="listbox.css">
 <link rel="stylesheet" href="utilities.css">
 
 <style>
@@ -130,7 +131,7 @@
     margin-bottom: var(--v-space-2);
   }
 
-  .ds-nav-group ul { display: flex; flex-direction: column; gap: 2px; }
+  .ds-nav-group ul { display: flex; flex-direction: column; gap: 2px; padding: 0; list-style: none; }
 
   .ds-nav-group a {
     display: block;
@@ -375,6 +376,7 @@
     .ds-brand__tag { display: none; }
   }
 </style>
+<script src="listbox.js" defer></script>
 </head>
 
 <body>
@@ -799,7 +801,7 @@
             <div class="v-grid v-grid--2">
               <div class="v-field">
                 <label class="v-label" for="campo-ambiente">Ambiente</label>
-                <select class="v-select" id="campo-ambiente">
+                <select v-listbox class="v-select" id="campo-ambiente">
                   <option>Producao</option>
                   <option selected>Homologacao</option>
                   <option>Desenvolvimento</option>
@@ -1853,7 +1855,7 @@ cast("#app", () =&gt; `
       </fieldset>
       <div class="v-field">
         <label class="v-label" for="drawer-ordem">Ordenar por</label>
-        <select class="v-select" id="drawer-ordem">
+        <select v-listbox class="v-select" id="drawer-ordem">
           <option>Mais baixados</option>
           <option>Atualizados recentemente</option>
           <option>Ordem alfabetica</option>

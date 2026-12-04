@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="../../design-system/voodoo-ui.css">
 <!-- Core bundle: this demo uses reactivity, directives, forms, masks, validation, dialogs and notifications. -->
 <script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.0/dist/voodoo.full.min.js" data-manual defer></script>
+<script src="../../design-system/listbox.js" defer></script>
 <style>
   /* ------------------------------------------------------------------
      Page palette. The same tokens the landing page and the examples
@@ -739,7 +740,7 @@
 
           <div class="v-field">
             <label class="v-label v-label--required" for="crud-role">Access role</label>
-            <select class="v-select" id="crud-role" name="role" v-model="form.role" v-required>
+            <select v-listbox class="v-select" id="crud-role" name="role" v-model="form.role" v-required>
               <option value="">Pick a role</option>
               <option v-for="r in roles" :key="r.value" :value="r.value">{ r.label }</option>
             </select>
