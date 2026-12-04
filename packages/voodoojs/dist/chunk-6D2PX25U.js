@@ -1,10 +1,10 @@
-import { reactive, ref, warn, handleError, EffectScope, effect } from './chunk-I2N6KFR5.js';
-import { inDevelopment, warnInvalidExpression, warnUnknownDirective } from './chunk-LOFJNCFR.js';
-import { config, directives, components } from './chunk-RRPE43GX.js';
-import { __publicField } from './chunk-A5WGPDRA.js';
+import { reactive, ref, warn, handleError, EffectScope, effect } from './chunk-TGI56KNP.js';
+import { inDevelopment, warnInvalidExpression, warnUnknownDirective } from './chunk-UWJEUSSS.js';
+import { config, directives, components } from './chunk-H6PILT4L.js';
+import { __publicField } from './chunk-NLXHK44K.js';
 
 /**
- * Voodoo.js v1.1.0
+ * Voodoo.js v1.1.1
  * JavaScript feels like magic.
  * (c) 2026 Voodoo.js contributors. MIT License.
  */
@@ -2533,5 +2533,5 @@ function refresh(root) {
 }
 
 export { Scope, VoodooRuntimeError, VoodooSyntaxError, addCleanup, allowedGlobals, cache2 as cache, clearParseCache, closestDirective, collectDirectives, componentAliases, cookie, currentHookHost, destroy, evaluate, evaluateIn, findScope, getEffectScopes, getScope, hadDirectives, hasAttr, hasDirective, hasDirectives, hook, hooks, isInitialized, magic, magics, markInitialized, markNodeScope, markSkipChildren, onStart, originalAttributes, parse, parseAttribute, queryDirective, readAttr, refresh, removeQuietly, restoreAttributes, rootScope, session, setComponentMounter, start, stopObserving, storage, stringify, theme, tokenize, unwrap, url, walk, watchTheme };
-//# sourceMappingURL=chunk-BE2ASWWS.js.map
-//# sourceMappingURL=chunk-BE2ASWWS.js.map
+//# sourceMappingURL=chunk-6D2PX25U.js.map
+//# sourceMappingURL=chunk-6D2PX25U.js.map

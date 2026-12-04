@@ -1,14 +1,14 @@
-import { socketSupported, createSocket, socket } from './chunk-STU6OHIE.js';
-export { ENGINE, SIO, createSocket, decodeEngine, decodeSocketIo, encodeSocketIo, engineURL, resolveSocketURL, socket, socketSupported } from './chunk-STU6OHIE.js';
-import { evaluateIn, readAttr } from './chunk-BE2ASWWS.js';
-import { reactive } from './chunk-I2N6KFR5.js';
-import { warnAlias } from './chunk-LOFJNCFR.js';
-import { defineDirective, PRIORITY, config } from './chunk-RRPE43GX.js';
-import { parseDuration } from './chunk-MK3DFVRB.js';
-import './chunk-A5WGPDRA.js';
+import { socketSupported, createSocket, socket } from './chunk-ZJHS75MM.js';
+export { ENGINE, SIO, createSocket, decodeEngine, decodeSocketIo, encodeSocketIo, engineURL, resolveSocketURL, socket, socketSupported } from './chunk-ZJHS75MM.js';
+import { evaluateIn, readAttr } from './chunk-6D2PX25U.js';
+import { reactive } from './chunk-TGI56KNP.js';
+import { warnAlias } from './chunk-UWJEUSSS.js';
+import { defineDirective, PRIORITY, config } from './chunk-H6PILT4L.js';
+import { parseDuration } from './chunk-2XZVESLR.js';
+import './chunk-NLXHK44K.js';
 
 /**
- * Voodoo.js v1.1.0
+ * Voodoo.js v1.1.1
  * JavaScript feels like magic.
  * (c) 2026 Voodoo.js contributors. MIT License.
  */

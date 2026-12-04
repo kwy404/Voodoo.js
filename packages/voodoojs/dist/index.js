@@ -1,25 +1,25 @@
-import { core, sound, hotkey, palette, registerMask, unmask, applyMask, masks, mask, clearErrors, showFieldError, showFormErrors, messages, serializeForm, validate, validator, dialog, prompt, confirm, alert, modal, VoodooCollection, fromHtml, ready2, query, setAppHost, viewTransition, defineComponent, ensurePalette, instances, storeNames, allStores } from './chunk-MUXJVCWL.js';
-export { VoodooCollection, alert, allStores, applyMask, clearErrors, clipboard, confirm, createApp, createResource, defineComponent, dialog, ready as documentReady, enter, fadeIn, fadeOut, fromHtml, hotkey, installHooks, instances, leave, mask, masks, modal, mountComponent, network, palette, prompt, query, ready2 as ready, registerMask, removeStore, createResource as resource, screen, serializeForm, showFormErrors, slideDown, slideUp, sound, efeitos as soundEffects, store, storeNames, toast, unmask, useContext, useEffect, useMemo, useRef, useState, validate, validator, viewTransition, whenElement, whenReady } from './chunk-MUXJVCWL.js';
-import { ensureTokens, injectStyle } from './chunk-ALO5HANL.js';
-export { ensureTokens, injectStyle } from './chunk-ALO5HANL.js';
-export { gpu, reflectWgsl } from './chunk-FEYTC273.js';
-import { http } from './chunk-JDAV5NRN.js';
-export { HttpError, http, request } from './chunk-JDAV5NRN.js';
-import { devtoolsBus } from './chunk-STU6OHIE.js';
-export { createSocket, devtoolsBus, socket, socketSupported } from './chunk-STU6OHIE.js';
-import { magic, markSkipChildren, onStart, rootScope, findScope, destroy, readAttr, evaluate, parse, Scope, getScope, storage, walk, unwrap, addCleanup, hadDirectives, collectDirectives, getEffectScopes, evaluateIn } from './chunk-BE2ASWWS.js';
-export { Scope, VoodooRuntimeError, VoodooSyntaxError, addCleanup, allowedGlobals, cache, clearParseCache, cookie, destroy, evaluate, findScope, getScope, hook, hooks, magic, magics, parse, refresh, rootScope, session, start, storage, stringify, theme, tokenize, url, walk } from './chunk-BE2ASWWS.js';
-import { reactive, warn, handleError, effect, queuePostFlush, nextTick } from './chunk-I2N6KFR5.js';
-export { EffectScope, computed, effect, effectScope, flushSync, isReactive, markRaw, nextTick, reactive, ref, shallowRef, stop, toRaw, unref, watch, watchEffect } from './chunk-I2N6KFR5.js';
-import { warnAlias } from './chunk-LOFJNCFR.js';
-import { defineDirective, PRIORITY, config } from './chunk-RRPE43GX.js';
-export { PRIORITY, config, defineDirective } from './chunk-RRPE43GX.js';
-import { parseDuration, formatNumber, formatCurrency, formatDate, relativeTime, device, setFormatDefaults, uid, merge, escapeHtml, truncate, get, titleCase } from './chunk-MK3DFVRB.js';
-export { capitalize, chunk, clone, debounce, device, escapeHtml, formatCurrency, formatDate, formatFileSize, formatNumber, formatPercent, get, groupBy, isBrowser, matchesMedia, memoize, merge, once, parseDuration, random, relativeTime, sample, set, setFormatDefaults, sleep, slugify, sortBy, stripTags, throttle, titleCase, truncate, uid, unique, uuid } from './chunk-MK3DFVRB.js';
-import './chunk-A5WGPDRA.js';
+import { core, sound, hotkey, palette, registerMask, unmask, applyMask, masks, mask, clearErrors, showFieldError, showFormErrors, messages, serializeForm, validate, validator, dialog, prompt, confirm, alert, modal, VoodooCollection, fromHtml, ready2, query, setAppHost, viewTransition, defineComponent, ensurePalette, instances, storeNames, allStores } from './chunk-IGWKC6FQ.js';
+export { VoodooCollection, alert, allStores, applyMask, clearErrors, clipboard, confirm, createApp, createResource, defineComponent, dialog, ready as documentReady, enter, fadeIn, fadeOut, fromHtml, hotkey, installHooks, instances, leave, mask, masks, modal, mountComponent, network, palette, prompt, query, ready2 as ready, registerMask, removeStore, createResource as resource, screen, serializeForm, showFormErrors, slideDown, slideUp, sound, efeitos as soundEffects, store, storeNames, toast, unmask, useContext, useEffect, useMemo, useRef, useState, validate, validator, viewTransition, whenElement, whenReady } from './chunk-IGWKC6FQ.js';
+import { ensureTokens, injectStyle } from './chunk-CEQ3RGBP.js';
+export { ensureTokens, injectStyle } from './chunk-CEQ3RGBP.js';
+export { gpu, reflectWgsl } from './chunk-BEH7LP4U.js';
+import { http } from './chunk-SCHENJFN.js';
+export { HttpError, http, request } from './chunk-SCHENJFN.js';
+import { devtoolsBus } from './chunk-ZJHS75MM.js';
+export { createSocket, devtoolsBus, socket, socketSupported } from './chunk-ZJHS75MM.js';
+import { magic, markSkipChildren, onStart, rootScope, findScope, destroy, readAttr, evaluate, parse, Scope, getScope, storage, walk, unwrap, addCleanup, hadDirectives, collectDirectives, getEffectScopes, evaluateIn } from './chunk-6D2PX25U.js';
+export { Scope, VoodooRuntimeError, VoodooSyntaxError, addCleanup, allowedGlobals, cache, clearParseCache, cookie, destroy, evaluate, findScope, getScope, hook, hooks, magic, magics, parse, refresh, rootScope, session, start, storage, stringify, theme, tokenize, url, walk } from './chunk-6D2PX25U.js';
+import { reactive, warn, handleError, effect, queuePostFlush, nextTick } from './chunk-TGI56KNP.js';
+export { EffectScope, computed, effect, effectScope, flushSync, isReactive, markRaw, nextTick, reactive, ref, shallowRef, stop, toRaw, unref, watch, watchEffect } from './chunk-TGI56KNP.js';
+import { warnAlias } from './chunk-UWJEUSSS.js';
+import { defineDirective, PRIORITY, config } from './chunk-H6PILT4L.js';
+export { PRIORITY, config, defineDirective } from './chunk-H6PILT4L.js';
+import { parseDuration, formatNumber, formatCurrency, formatDate, relativeTime, device, setFormatDefaults, uid, merge, escapeHtml, truncate, get, titleCase } from './chunk-2XZVESLR.js';
+export { capitalize, chunk, clone, debounce, device, escapeHtml, formatCurrency, formatDate, formatFileSize, formatNumber, formatPercent, get, groupBy, isBrowser, matchesMedia, memoize, merge, once, parseDuration, random, relativeTime, sample, set, setFormatDefaults, sleep, slugify, sortBy, stripTags, throttle, titleCase, truncate, uid, unique, uuid } from './chunk-2XZVESLR.js';
+import './chunk-NLXHK44K.js';
 
 /**
- * Voodoo.js v1.1.0
+ * Voodoo.js v1.1.1
  * JavaScript feels like magic.
  * (c) 2026 Voodoo.js contributors. MIT License.
  */

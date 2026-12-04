@@ -1,7 +1,7 @@
-import { config } from './chunk-RRPE43GX.js';
+import { config } from './chunk-H6PILT4L.js';
 
 /**
- * Voodoo.js v1.1.0
+ * Voodoo.js v1.1.1
  * JavaScript feels like magic.
  * (c) 2026 Voodoo.js contributors. MIT License.
  */
@@ -68,5 +68,5 @@ function ensureTokens() {
 }
 
 export { BASE_TOKENS, ensureTokens, injectStyle };
-//# sourceMappingURL=chunk-ALO5HANL.js.map
-//# sourceMappingURL=chunk-ALO5HANL.js.map
+//# sourceMappingURL=chunk-CEQ3RGBP.js.map
+//# sourceMappingURL=chunk-CEQ3RGBP.js.map

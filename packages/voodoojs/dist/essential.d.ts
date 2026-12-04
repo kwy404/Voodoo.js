@@ -1,4 +1,4 @@
-import { c as core, V as VoodooCollection } from './query-B4_nE606.js';
+import { c as core, V as VoodooCollection } from './query-D2E5fc_r.js';
 import './http.js';
 import './utils.js';
 import './reactivity.js';

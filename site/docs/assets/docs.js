@@ -153,7 +153,7 @@
     })();
 
   var RAIZ = new URL('../', esteScript.src); // .../site/docs/
-  var RUNTIME = new URL('../voodoo.full.min.js?v=915dea6f', RAIZ).href; // .../site/voodoo.full.min.js
+  var RUNTIME = new URL('../voodoo.full.min.js?v=a4027d92', RAIZ).href; // .../site/voodoo.full.min.js
 
   // One level above the documentation is the site itself. Resolving it from
   // the script URL rather than from location means the links work the same
@@ -161,7 +161,7 @@
   // pathname: under file:// a pathname starts with "/C:/..." and a browser
   // resolves that from the filesystem root.
   var SITE = new URL('../', RAIZ).href; // .../site/
-  var VERSAO = 'Voodoo.js 1.1.0';
+  var VERSAO = 'Voodoo.js 1.1.1';
 
   // The sections of the site, in header order. The same list as SECTIONS in
   // scripts/site-chrome.mjs, which writes the static pages.

@@ -1,8 +1,8 @@
-import { reactive } from './chunk-I2N6KFR5.js';
-import { warnOnce } from './chunk-LOFJNCFR.js';
+import { reactive } from './chunk-TGI56KNP.js';
+import { warnOnce } from './chunk-UWJEUSSS.js';
 
 /**
- * Voodoo.js v1.1.0
+ * Voodoo.js v1.1.1
  * JavaScript feels like magic.
  * (c) 2026 Voodoo.js contributors. MIT License.
  */
@@ -942,5 +942,5 @@ Object.defineProperty(factory, "open", {
 var socket = factory;
 
 export { ENGINE, SIO, createSocket, decodeEngine, decodeSocketIo, devtoolsBus, encodeSocketIo, engineURL, resolveSocketURL, socket, socketSupported };
-//# sourceMappingURL=chunk-STU6OHIE.js.map
-//# sourceMappingURL=chunk-STU6OHIE.js.map
+//# sourceMappingURL=chunk-ZJHS75MM.js.map
+//# sourceMappingURL=chunk-ZJHS75MM.js.map

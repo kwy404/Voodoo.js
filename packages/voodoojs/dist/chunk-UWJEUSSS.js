@@ -1,7 +1,7 @@
-import { config } from './chunk-RRPE43GX.js';
+import { config } from './chunk-H6PILT4L.js';
 
 /**
- * Voodoo.js v1.1.0
+ * Voodoo.js v1.1.1
  * JavaScript feels like magic.
  * (c) 2026 Voodoo.js contributors. MIT License.
  */
@@ -78,5 +78,5 @@ function warnAlias(alias, canonical) {
 }
 
 export { describeElement, inDevelopment, warn, warnAlias, warnDuplicateKey, warnInvalidExpression, warnOnce, warnRequiredProp, warnUnknownComponent, warnUnknownDirective };
-//# sourceMappingURL=chunk-LOFJNCFR.js.map
-//# sourceMappingURL=chunk-LOFJNCFR.js.map
+//# sourceMappingURL=chunk-UWJEUSSS.js.map
+//# sourceMappingURL=chunk-UWJEUSSS.js.map

@@ -1,8 +1,8 @@
-import { handleError } from './chunk-I2N6KFR5.js';
-import { warn } from './chunk-LOFJNCFR.js';
+import { handleError } from './chunk-TGI56KNP.js';
+import { warn } from './chunk-UWJEUSSS.js';
 
 /**
- * Voodoo.js v1.1.0
+ * Voodoo.js v1.1.1
  * JavaScript feels like magic.
  * (c) 2026 Voodoo.js contributors. MIT License.
  */
@@ -1192,5 +1192,5 @@ var gpu = {
 };
 
 export { clock, compute, describeWgslType, destroy, effect, findEntry, flattenValue, frame, frameLoop, gpu, inferStruct, init, packStruct, reflectBindings, reflectEntries, reflectStructs, reflectWgsl, resetShared, shared, splitTopLevel, stripWgslComments, supported, surface, target, uniforms, writeField, writeStruct };
-//# sourceMappingURL=chunk-FEYTC273.js.map
-//# sourceMappingURL=chunk-FEYTC273.js.map
+//# sourceMappingURL=chunk-BEH7LP4U.js.map
+//# sourceMappingURL=chunk-BEH7LP4U.js.map

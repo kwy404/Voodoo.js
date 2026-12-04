@@ -1,7 +1,7 @@
-import './chunk-A5WGPDRA.js';
+import './chunk-NLXHK44K.js';
 
 /**
- * Voodoo.js v1.1.0
+ * Voodoo.js v1.1.1
  * JavaScript feels like magic.
  * (c) 2026 Voodoo.js contributors. MIT License.
  */
@@ -120,7 +120,7 @@ function preset(id) {
 
 // src/playground/index.ts
 var PINNED_RUNTIME = "https://cdn.jsdelivr.net/npm/voodoojs@1.1.0/dist/voodoo.full.min.js";
-var CDN_RUNTIME = PINNED_RUNTIME.replace(/@[\d.]+\//, `@${"1.1.0"}/`) ;
+var CDN_RUNTIME = PINNED_RUNTIME.replace(/@[\d.]+\//, `@${"1.1.1"}/`) ;
 var ownScript = typeof document !== "undefined" && document.currentScript ? document.currentScript.src || "" : "";
 function defaultRuntime(scriptUrl = ownScript) {
   const match = /^(.*\/)voodoo\.playground(?:\.min)?\.js(?:[?#].*)?$/.exec(scriptUrl);

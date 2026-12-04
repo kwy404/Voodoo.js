@@ -1,7 +1,7 @@
-import { __export } from './chunk-A5WGPDRA.js';
+import { __export } from './chunk-NLXHK44K.js';
 
 /**
- * Voodoo.js v1.1.0
+ * Voodoo.js v1.1.1
  * JavaScript feels like magic.
  * (c) 2026 Voodoo.js contributors. MIT License.
  */
@@ -397,5 +397,5 @@ var device = {
 };
 
 export { capitalize, chunk, clone, debounce, device, escapeHtml, formatCurrency, formatDate, formatFileSize, formatNumber, formatPercent, get, groupBy, isBrowser, matchesMedia, memoize, merge, once, parseDuration, random, relativeTime, sample, set, setFormatDefaults, sleep, slugify, sortBy, stripTags, throttle, titleCase, truncate, uid, unique, utils_exports, uuid };
-//# sourceMappingURL=chunk-MK3DFVRB.js.map
-//# sourceMappingURL=chunk-MK3DFVRB.js.map
+//# sourceMappingURL=chunk-2XZVESLR.js.map
+//# sourceMappingURL=chunk-2XZVESLR.js.map

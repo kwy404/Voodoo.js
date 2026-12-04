@@ -1,14 +1,14 @@
-import { injectStyle, ensureTokens } from './chunk-ALO5HANL.js';
-import { http, HttpError, request } from './chunk-JDAV5NRN.js';
-import { stringify, markInitialized, markSkipChildren, destroy, walk, removeQuietly, evaluateIn, addCleanup, markNodeScope, setComponentMounter, url, closestDirective, watchTheme, magic, storage, readAttr, hasAttr, componentAliases, Scope, session, cookie, cache, theme, hook, queryDirective, parse, evaluate, parseAttribute, originalAttributes, hasDirective, currentHookHost, findScope, VoodooRuntimeError, VoodooSyntaxError, allowedGlobals, clearParseCache, tokenize, getScope, stopObserving, refresh, start, magics, rootScope, isInitialized, restoreAttributes, hasDirectives } from './chunk-BE2ASWWS.js';
-import { ref, reactive, handleError, toRaw, track, ITERATE_KEY, arrayVersion, nextTick, queuePostFlush, warn, watch, mutationsSince, EffectScope, computed, effect, markRaw, stop, flushSync, effectScope, unref, watchEffect, shallowRef, setErrorHandler } from './chunk-I2N6KFR5.js';
-import { warn as warn$1, describeElement, warnUnknownComponent, warnAlias, warnRequiredProp, warnDuplicateKey } from './chunk-LOFJNCFR.js';
-import { defineDirective, config, PRIORITY, directives, normalizeComponentName, components, usePlugin } from './chunk-RRPE43GX.js';
-import { parseDuration, debounce, utils_exports, throttle, uid, device, escapeHtml } from './chunk-MK3DFVRB.js';
-import { __publicField } from './chunk-A5WGPDRA.js';
+import { injectStyle, ensureTokens } from './chunk-CEQ3RGBP.js';
+import { http, HttpError, request } from './chunk-SCHENJFN.js';
+import { stringify, markInitialized, markSkipChildren, destroy, walk, removeQuietly, evaluateIn, addCleanup, markNodeScope, setComponentMounter, url, closestDirective, watchTheme, magic, storage, readAttr, hasAttr, componentAliases, Scope, session, cookie, cache, theme, hook, queryDirective, parse, evaluate, parseAttribute, originalAttributes, hasDirective, currentHookHost, findScope, VoodooRuntimeError, VoodooSyntaxError, allowedGlobals, clearParseCache, tokenize, getScope, stopObserving, refresh, start, magics, rootScope, isInitialized, restoreAttributes, hasDirectives } from './chunk-6D2PX25U.js';
+import { ref, reactive, handleError, toRaw, track, ITERATE_KEY, arrayVersion, nextTick, queuePostFlush, warn, watch, mutationsSince, EffectScope, computed, effect, markRaw, stop, flushSync, effectScope, unref, watchEffect, shallowRef, setErrorHandler } from './chunk-TGI56KNP.js';
+import { warn as warn$1, describeElement, warnUnknownComponent, warnAlias, warnRequiredProp, warnDuplicateKey } from './chunk-UWJEUSSS.js';
+import { defineDirective, config, PRIORITY, directives, normalizeComponentName, components, usePlugin } from './chunk-H6PILT4L.js';
+import { parseDuration, debounce, utils_exports, throttle, uid, device, escapeHtml } from './chunk-2XZVESLR.js';
+import { __publicField } from './chunk-NLXHK44K.js';
 
 /**
- * Voodoo.js v1.1.0
+ * Voodoo.js v1.1.1
  * JavaScript feels like magic.
  * (c) 2026 Voodoo.js contributors. MIT License.
  */
@@ -2869,7 +2869,7 @@ var jsonStylesInjected = false;
 function injectJSONStyles() {
   if (jsonStylesInjected) return;
   jsonStylesInjected = true;
-  void import('./style-TIXTL77L.js').then(({ injectStyle: injectStyle2 }) => {
+  void import('./style-HIY7V55Y.js').then(({ injectStyle: injectStyle2 }) => {
     injectStyle2(
       "json-render",
       `
@@ -3157,7 +3157,7 @@ function data(values) {
   Object.defineProperties(rootScope.data, Object.getOwnPropertyDescriptors(values));
   return rootScope.data;
 }
-var version2 = "1.1.0";
+var version2 = "1.1.1";
 var core = {
   // Utilities first: Voodoo's own names can override.
   ...utils_exports,
@@ -10562,5 +10562,5 @@ defineDirective(
 );
 
 export { VoodooCollection, alert, allStores, applyMask, clearErrors, clipboard, confirm, core, createApp, createResource, defineComponent, dialog, efeitos, ensurePalette, enter, fadeIn, fadeOut, fromHtml, hotkey, installHooks, instances, leave, mask, masks, messages, modal, mountComponent, network, palette, prompt, query, ready, ready2, registerMask, removeStore, screen, serializeForm, setAppHost, showFieldError, showFormErrors, slideDown, slideUp, sound, store, storeNames, toast, unmask, useContext, useEffect, useMemo, useRef, useState, validate, validator, viewTransition, whenElement, whenReady };
-//# sourceMappingURL=chunk-MUXJVCWL.js.map
-//# sourceMappingURL=chunk-MUXJVCWL.js.map
+//# sourceMappingURL=chunk-IGWKC6FQ.js.map
+//# sourceMappingURL=chunk-IGWKC6FQ.js.map

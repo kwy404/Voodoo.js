@@ -1,15 +1,15 @@
-import { supported, clock, shared, gpu, surface, effect, frameLoop, frame } from './chunk-FEYTC273.js';
-export { clock, compute, describeWgslType, destroy, effect, findEntry, flattenValue, frame, frameLoop, gpu, inferStruct, init, packStruct, reflectBindings, reflectEntries, reflectStructs, reflectWgsl, resetShared, shared, splitTopLevel, stripWgslComments, supported, surface, target, uniforms, writeField, writeStruct } from './chunk-FEYTC273.js';
-import { http } from './chunk-JDAV5NRN.js';
-import { originalAttributes, destroy } from './chunk-BE2ASWWS.js';
-import { handleError } from './chunk-I2N6KFR5.js';
-import { warn, describeElement } from './chunk-LOFJNCFR.js';
-import { defineDirective } from './chunk-RRPE43GX.js';
-import './chunk-MK3DFVRB.js';
-import './chunk-A5WGPDRA.js';
+import { supported, clock, shared, gpu, surface, effect, frameLoop, frame } from './chunk-BEH7LP4U.js';
+export { clock, compute, describeWgslType, destroy, effect, findEntry, flattenValue, frame, frameLoop, gpu, inferStruct, init, packStruct, reflectBindings, reflectEntries, reflectStructs, reflectWgsl, resetShared, shared, splitTopLevel, stripWgslComments, supported, surface, target, uniforms, writeField, writeStruct } from './chunk-BEH7LP4U.js';
+import { http } from './chunk-SCHENJFN.js';
+import { originalAttributes, destroy } from './chunk-6D2PX25U.js';
+import { handleError } from './chunk-TGI56KNP.js';
+import { warn, describeElement } from './chunk-UWJEUSSS.js';
+import { defineDirective } from './chunk-H6PILT4L.js';
+import './chunk-2XZVESLR.js';
+import './chunk-NLXHK44K.js';
 
 /**
- * Voodoo.js v1.1.0
+ * Voodoo.js v1.1.1
  * JavaScript feels like magic.
  * (c) 2026 Voodoo.js contributors. MIT License.
  */

@@ -1,7 +1,7 @@
-import { __publicField } from './chunk-A5WGPDRA.js';
+import { __publicField } from './chunk-NLXHK44K.js';
 
 /**
- * Voodoo.js v1.1.0
+ * Voodoo.js v1.1.1
  * JavaScript feels like magic.
  * (c) 2026 Voodoo.js contributors. MIT License.
  */
@@ -767,5 +767,5 @@ function traverse(value, seen = /* @__PURE__ */ new Set()) {
 }
 
 export { ArrayOp, EffectScope, ITERATE_KEY, ReactiveEffect, TriggerType, arrayVersion, computed, effect, effectScope, enableTracking, flushSync, getActiveEffect, getActiveScope, handleError, hasChanged, isReactive, isRef, markRaw, mutationsSince, nextTick, pauseTracking, queueJob, queuePostFlush, reactive, ref, resetTracking, setErrorHandler, shallowRef, stop, toRaw, track, trigger, unref, warn, watch, watchEffect };
-//# sourceMappingURL=chunk-I2N6KFR5.js.map
-//# sourceMappingURL=chunk-I2N6KFR5.js.map
+//# sourceMappingURL=chunk-TGI56KNP.js.map
+//# sourceMappingURL=chunk-TGI56KNP.js.map

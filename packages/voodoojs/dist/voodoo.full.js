@@ -1,5 +1,5 @@
 /**
- * Voodoo.js v1.1.0
+ * Voodoo.js v1.1.1
  * JavaScript feels like magic.
  * (c) 2026 Voodoo.js contributors. MIT License.
  */
@@ -7728,7 +7728,7 @@ Suggestion: attribute expressions accept a single value. If the logic spans more
     Object.defineProperties(rootScope.data, Object.getOwnPropertyDescriptors(values));
     return rootScope.data;
   }
-  var version2 = "1.1.0";
+  var version2 = "1.1.1";
   var core = {
     // Utilities first: Voodoo's own names can override.
     ...utils_exports,

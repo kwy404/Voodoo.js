@@ -1,5 +1,5 @@
 /**
- * Voodoo.js v1.1.0
+ * Voodoo.js v1.1.1
  * JavaScript feels like magic.
  * (c) 2026 Voodoo.js contributors. MIT License.
  */
@@ -61,5 +61,5 @@ function usePlugin(V, plugin, options) {
 }
 
 export { PRIORITY, components, config, defineDirective, directives, normalizeComponentName, usePlugin };
-//# sourceMappingURL=chunk-RRPE43GX.js.map
-//# sourceMappingURL=chunk-RRPE43GX.js.map
+//# sourceMappingURL=chunk-H6PILT4L.js.map
+//# sourceMappingURL=chunk-H6PILT4L.js.map
