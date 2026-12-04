@@ -140,7 +140,7 @@
     hero.appendChild(box);
     if (!reduced) {
       var s = d.createElement('script');
-      s.src = BASE.replace(/seasons\/$/, 'seasons-fx.js');
+      s.src = BASE.replace(/seasons\/$/, 'seasons-fx.js?v=e3120c6f');
       s.onload = function () {
         if (w.VoodooSeasonFx && root.hasAttribute('data-season')) fx = w.VoodooSeasonFx(hero, state.id);
       };

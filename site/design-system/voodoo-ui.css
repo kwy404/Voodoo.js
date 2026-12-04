@@ -23,8 +23,8 @@
    ui-monospace assumem sem quebrar o layout.
    ========================================================================== */
 
-@import url("tokens.css");
-@import url("reset.css");
-@import url("components.css");
-@import url("listbox.css");
-@import url("utilities.css");
+@import url("tokens.css?v=8361cbb6");
+@import url("reset.css?v=d4a495a5");
+@import url("components.css?v=8afa88ea");
+@import url("listbox.css?v=81f36601");
+@import url("utilities.css?v=931a43e9");

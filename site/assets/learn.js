@@ -291,7 +291,7 @@
 
   // ------------------------------------------------------------ the frame
 
-  var LIB = new URL('voodoo.full.min.js', document.baseURI).href;
+  var LIB = new URL('voodoo.full.min.js?v=a4027d92', document.baseURI).href;
 
   function monsoonHref() {
     var link = document.querySelector('link[rel="stylesheet"][href*="monsoon"]');

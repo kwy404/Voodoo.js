@@ -1210,7 +1210,7 @@
     if (indiceBusca || carregandoIndice) return;
     carregandoIndice = true;
     var script = document.createElement('script');
-    script.src = new URL('assets/busca.js', RAIZ).href;
+    script.src = new URL('assets/busca.js?v=7a232018', RAIZ).href;
     script.onload = function () {
       indiceBusca = window.VOODOO_DOCS_BUSCA || [];
       indiceBusca.forEach(function (item) {

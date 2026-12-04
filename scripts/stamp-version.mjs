@@ -120,6 +120,49 @@ const ASSET_PATTERNS = [
 ];
 
 /**
+ * Every local script and stylesheet tag in a page, whatever folder it lives in:
+ * the design system under design-system/, an example's own mundo.js, and the
+ * library bundle at the site root. Only real tags, so the escaped snippets that
+ * documentation shows inside <pre> are left as written, and only the site's pages, since
+ * a comment in a script that mentions a tag is not a reference.
+ */
+const TAG_PATTERN = /<(?:script|link)\b[^>]*?\s(?:src|href)="((?!\/)(?![^"]*dist\/)[^"?#:]+\.(?:js|css))(?:\?v=[\w.]+)?"/g;
+
+/**
+ * Scripts that load another local file at runtime, and a stylesheet that imports
+ * its parts. A cached old copy of the loaded file would run against the new page
+ * just as a cached site.js would, so the request carries the content key too.
+ * Each entry names the file that makes the request, the text to keep keyed, and
+ * the file whose bytes decide the key.
+ */
+const DYNAMIC = [
+  {
+    file: 'site/assets/seasons.js',
+    find: /'seasons-fx\.js(?:\?v=[\w.]+)?'/g,
+    to: (key) => `'seasons-fx.js?v=${key}'`,
+    target: 'site/assets/seasons-fx.js',
+  },
+  {
+    file: 'site/docs/assets/docs.js',
+    find: /'assets\/busca\.js(?:\?v=[\w.]+)?'/g,
+    to: (key) => `'assets/busca.js?v=${key}'`,
+    target: 'site/docs/assets/busca.js',
+  },
+  ...['site/assets/home.js', 'site/assets/learn.js'].map((file) => ({
+    file,
+    find: /new URL\('voodoo\.full\.min\.js(?:\?v=[\w.]+)?'/g,
+    to: (key) => `new URL('voodoo.full.min.js?v=${key}'`,
+    target: 'packages/voodoojs/dist/voodoo.full.min.js',
+  })),
+  ...['tokens', 'reset', 'components', 'listbox', 'utilities'].map((name) => ({
+    file: 'site/design-system/voodoo-ui.css',
+    find: new RegExp(`@import url\\("${name}\\.css(?:\\?v=[\\w.]+)?"\\)`, 'g'),
+    to: (key) => `@import url("${name}.css?v=${key}")`,
+    target: `site/design-system/${name}.css`,
+  })),
+];
+
+/**
  * Files that ship inside the npm tarball.
  *
  * These pin unconditionally, and the reason is a chicken and egg the guard
@@ -211,7 +254,8 @@ async function stamp(file, text) {
   }
 
   // The asset cache keys. Async, so the matches are collected first.
-  for (const pattern of ASSET_PATTERNS) {
+  const patterns = file.endsWith('.html') && file.startsWith('site') ? [...ASSET_PATTERNS, TAG_PATTERN] : ASSET_PATTERNS;
+  for (const pattern of patterns) {
     const jobs = [];
     out.replace(pattern, (match, path, offset) => {
       jobs.push({ match, path, offset });
@@ -240,6 +284,13 @@ async function stamp(file, text) {
     }
   }
 
+  // The runtime requests and the stylesheet imports.
+  const here = file.split('\\').join('/');
+  for (const entry of DYNAMIC.filter((e) => e.file === here)) {
+    const key = await contentKey(entry.target);
+    if (key) out = out.replace(entry.find, entry.to(key));
+  }
+
   return out;
 }
 
@@ -247,7 +298,7 @@ async function stamp(file, text) {
 // Files
 // ---------------------------------------------------------------------------
 
-/** Every .html and .js under site/, excluding the copied bundles. */
+/** Every .html and .js under site/, excluding the copied bundles, plus the design system's entry stylesheet. */
 async function siteFiles(dir = 'site') {
   const out = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -256,7 +307,7 @@ async function siteFiles(dir = 'site') {
       out.push(...(await siteFiles(path)));
       continue;
     }
-    if (!/\.(html|js)$/.test(entry.name)) continue;
+    if (!/\.(html|js)$/.test(entry.name) && path.split('\\').join('/') !== 'site/design-system/voodoo-ui.css') continue;
     // The published bundles carry their own banner; they are not rewritten.
     if (/^voodoo(\.core|\.full)?(\.min)?\.js$/.test(entry.name)) continue;
     if (entry.name.endsWith('.min.js')) continue;
