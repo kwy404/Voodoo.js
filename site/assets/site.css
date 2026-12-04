@@ -812,3 +812,324 @@ html:root {
 :root[data-theme='dark'] {
   color-scheme: only dark !important;
 }
+
+/* ==========================================================================
+   6. Arcana: the midnight tarot parlor.
+
+   The site is a fortune teller's table. Sections are dealt as cards with a
+   gilt frame, headings are set in Cormorant Garamond with Cinzel for the
+   small engraved captions, and the light comes from candles: amber glow,
+   violet incense, a trace of ectoplasm mint. Light mode is parchment and
+   iron gall ink; dark mode is aubergine night. Both are written out in full
+   rather than inverted, and both follow the same data-theme contract.
+   ========================================================================== */
+
+:root,
+[data-theme] {
+  --seed: oklch(0.54 0.24 292);
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --font-engraved: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --gilt: oklch(0.62 0.12 75);
+  --gilt-hi: oklch(0.78 0.13 82);
+  --ember: oklch(0.64 0.2 35);
+  --ecto: oklch(0.72 0.13 172);
+  --vd-card-frame: color-mix(in oklch, var(--gilt) 55%, transparent);
+  --vd-ink-wash: oklch(0.45 0.2 292 / 0.07);
+}
+
+/* Parchment and iron gall ink. */
+:root {
+  --background: oklch(0.965 0.018 82);
+  --foreground: oklch(0.24 0.05 300);
+  --surface: oklch(0.985 0.012 85);
+  --surface-2: oklch(0.94 0.024 80);
+  --border: oklch(0.86 0.03 75);
+  --muted-foreground: oklch(0.46 0.04 300);
+  --vd-paper-grain: 0.07;
+}
+
+/* Aubergine night. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --background: oklch(0.15 0.035 300);
+    --foreground: oklch(0.94 0.02 300);
+    --surface: oklch(0.19 0.04 300);
+    --surface-2: oklch(0.17 0.04 298);
+    --border: oklch(0.3 0.045 300);
+    --muted-foreground: oklch(0.74 0.035 300);
+    --gilt: oklch(0.78 0.12 80);
+    --gilt-hi: oklch(0.88 0.11 88);
+    --ember: oklch(0.72 0.18 40);
+    --ecto: oklch(0.82 0.13 172);
+    --vd-card-frame: color-mix(in oklch, var(--gilt) 40%, transparent);
+    --vd-ink-wash: oklch(0.7 0.2 292 / 0.1);
+    --vd-paper-grain: 0.05;
+  }
+}
+
+:root[data-theme='dark'] {
+  --background: oklch(0.15 0.035 300);
+  --foreground: oklch(0.94 0.02 300);
+  --surface: oklch(0.19 0.04 300);
+  --surface-2: oklch(0.17 0.04 298);
+  --border: oklch(0.3 0.045 300);
+  --muted-foreground: oklch(0.74 0.035 300);
+  --gilt: oklch(0.78 0.12 80);
+  --gilt-hi: oklch(0.88 0.11 88);
+  --ember: oklch(0.72 0.18 40);
+  --ecto: oklch(0.82 0.13 172);
+  --vd-card-frame: color-mix(in oklch, var(--gilt) 40%, transparent);
+  --vd-ink-wash: oklch(0.7 0.2 292 / 0.1);
+  --vd-paper-grain: 0.05;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--background);
+}
+
+/* Paper grain over the whole page, fixed so it never repaints on scroll. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: var(--vd-paper-grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+:root[data-theme='dark'] body::after {
+  mix-blend-mode: screen;
+  filter: invert(1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) body::after {
+    mix-blend-mode: screen;
+    filter: invert(1);
+  }
+}
+
+/* Cormorant has a small x-height; font-size-adjust keeps the headings as
+   large on screen as the sizes the utilities ask for. */
+h1,
+h2,
+h3,
+.vd-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  font-size-adjust: 0.52;
+  line-height: 1.08;
+}
+
+h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* The size utilities set a tight line-height for the declared size, and the
+   adjusted glyphs are taller than that, so headings get their own. */
+:is(h1, h2, h3)[class*='text-'] {
+  line-height: 1.12;
+}
+
+.vd-brand {
+  font-family: var(--font-engraved);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Engraved captions: Cinzel caps between two gilt rules with a diamond. */
+.vd-kicker {
+  font-family: var(--font-engraved);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  color: color-mix(in oklch, var(--gilt) 70%, var(--primary));
+}
+
+.vd-kicker::before {
+  width: 2.25rem;
+  background: linear-gradient(90deg, transparent, currentColor);
+}
+
+.vd-kicker::after {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.vd-gradient-text {
+  background: linear-gradient(100deg, var(--primary) 5%, var(--magenta) 45%, var(--ember) 72%, var(--gilt-hi) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: italic;
+  padding-right: 0.08em;
+}
+
+::selection {
+  background: color-mix(in oklch, var(--gilt) 35%, transparent);
+}
+
+/* The header: frosted glass over the page, a gilt hairline under it, and a
+   tighter height once the page has scrolled (home.js sets .is-scrolled). */
+.navbar.navbar-sticky {
+  background: color-mix(in oklch, var(--background) 72%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, var(--vd-card-frame), transparent) 1;
+  transition: padding 0.2s ease, background-color 0.2s ease;
+}
+
+:root.is-scrolled .navbar.navbar-sticky {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  background: color-mix(in oklch, var(--background) 86%, transparent);
+}
+
+/* Buttons: the primary is a lit candle, violet into ember with a gilt rim. */
+.btn-primary {
+  background-image: linear-gradient(135deg, var(--primary), color-mix(in oklch, var(--primary) 55%, var(--ember)));
+  border-color: color-mix(in oklch, var(--gilt) 45%, var(--primary));
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.25),
+    0 6px 18px -6px color-mix(in oklch, var(--primary) 70%, transparent);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.3),
+    0 10px 26px -8px color-mix(in oklch, var(--ember) 60%, transparent);
+}
+
+.btn-outline {
+  border-color: var(--vd-card-frame);
+  background: color-mix(in oklch, var(--surface) 70%, transparent);
+}
+
+.btn-outline:hover {
+  border-color: var(--gilt);
+}
+
+/* Cards are tarot cards: a gilt hairline frame inset from the edge, a faint
+   ink wash at the top and a lift under the pointer. */
+.card {
+  position: relative;
+  background:
+    linear-gradient(180deg, var(--vd-ink-wash), transparent 60%),
+    var(--surface);
+  border-color: var(--border);
+  box-shadow: 0 1px 0 oklch(1 0 0 / 0.04) inset, 0 12px 32px -22px oklch(0.2 0.1 300 / 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--vd-card-frame);
+  border-radius: calc(var(--m-radius-lg, 0.75rem) - 4px);
+  pointer-events: none;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+a.card:hover,
+.card.card-hover:hover,
+.card[data-lift]:hover {
+  transform: translateY(-3px);
+  border-color: var(--vd-card-frame);
+  box-shadow: 0 1px 0 oklch(1 0 0 / 0.06) inset, 0 22px 40px -22px color-mix(in oklch, var(--primary) 55%, transparent);
+}
+
+a.card:hover::before,
+.card.card-hover:hover::before,
+.card[data-lift]:hover::before {
+  opacity: 1;
+}
+
+/* Section bands alternate between the table and the cloth under it. */
+.bg-surface-2 {
+  background:
+    radial-gradient(70rem 30rem at 50% 0%, var(--vd-ink-wash), transparent 70%),
+    var(--surface-2);
+}
+
+/* The candle glow behind the hero and the closing band. */
+.vd-aura::before {
+  background:
+    radial-gradient(52rem 30rem at 14% -8%, color-mix(in oklch, var(--primary) 26%, transparent), transparent 70%),
+    radial-gradient(40rem 26rem at 92% 6%, color-mix(in oklch, var(--ember) 18%, transparent), transparent 70%),
+    radial-gradient(36rem 22rem at 60% 108%, color-mix(in oklch, var(--ecto) 14%, transparent), transparent 70%);
+  animation: vd-drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes vd-drift {
+  to {
+    transform: translate3d(0, 1.5rem, 0) scale(1.04);
+    filter: hue-rotate(-12deg);
+  }
+}
+
+.vd-runes {
+  background-image:
+    radial-gradient(color-mix(in oklab, var(--gilt) 45%, transparent) 1px, transparent 1.3px),
+    radial-gradient(color-mix(in oklab, var(--foreground) 10%, transparent) 1px, transparent 1.2px);
+  background-size: 88px 88px, 22px 22px;
+  background-position: 11px 11px, 0 0;
+}
+
+/* Kbd and badges in the parlor palette. */
+.kbd {
+  font-family: var(--font-mono);
+}
+
+.badge-primary.badge-soft {
+  border: 1px solid var(--vd-card-frame);
+}
+
+/* The footer is the back of the deck: a woven diamond pattern. */
+.footer {
+  background:
+    linear-gradient(45deg, color-mix(in oklch, var(--gilt) 7%, transparent) 25%, transparent 25% 75%, color-mix(in oklch, var(--gilt) 7%, transparent) 75%) 0 0 / 28px 28px,
+    linear-gradient(45deg, color-mix(in oklch, var(--gilt) 7%, transparent) 25%, transparent 25% 75%, color-mix(in oklch, var(--gilt) 7%, transparent) 75%) 14px 14px / 28px 28px,
+    var(--surface-2);
+  border-top: 1px solid var(--vd-card-frame);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-aura::before {
+    animation: none;
+  }
+  .card,
+  .btn-primary {
+    transition: none;
+  }
+  a.card:hover,
+  .card.card-hover:hover,
+  .card[data-lift]:hover,
+  .btn-primary:hover {
+    transform: none;
+  }
+}
+
+/* Between the tablet and desktop breakpoints the header carries the full nav
+   and the documentation's search, which ran 30px past a 768px screen. */
+@media (max-width: 63.99rem) {
+  .navbar-center .navbar-link {
+    padding-inline: 0.4rem;
+  }
+  .navbar .kbd {
+    display: none;
+  }
+}
