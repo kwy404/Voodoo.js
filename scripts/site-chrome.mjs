@@ -194,13 +194,25 @@ const PAGES = [
   { file: 'site/404.html', current: '' },
 ];
 
-/** The language picker, on every page that ships the dictionaries. */
-export const LANG_PICKER = `<select class="vd-lang" aria-label="Language" v-t:aria-label="nav.language">
-      <option value="en">EN</option>
-      <option value="pt-BR">PT</option>
-      <option value="es">ES</option>
-      <option value="ko">KO</option>
-    </select>
+/**
+ * The language picker, on every page that ships the dictionaries. A listbox
+ * behind a button rather than a native <select>, so it looks like the rest of
+ * the site in every browser; v-lang-picker in assets/i18n.js gives it the
+ * keyboard of the WAI-ARIA listbox pattern.
+ */
+export const LANG_PICKER = `<div class="vd-lang" v-lang-picker>
+      <button type="button" class="vd-lang-button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" v-t:aria-label="nav.language">
+        <svg class="vd-icon" aria-hidden="true"><use href="assets/art/icons.svg#i-globe"></use></svg>
+        <span class="vd-lang-current">EN</span>
+        <svg class="vd-lang-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <ul class="vd-lang-list" role="listbox" tabindex="-1" aria-label="Language" v-t:aria-label="nav.language" hidden>
+        <li role="option" id="vd-lang-en" data-value="en" data-short="EN" lang="en" aria-selected="true">English<span aria-hidden="true">EN</span></li>
+        <li role="option" id="vd-lang-pt-BR" data-value="pt-BR" data-short="PT" lang="pt-BR" aria-selected="false">Português (Brasil)<span aria-hidden="true">PT</span></li>
+        <li role="option" id="vd-lang-es" data-value="es" data-short="ES" lang="es" aria-selected="false">Español<span aria-hidden="true">ES</span></li>
+        <li role="option" id="vd-lang-ko" data-value="ko" data-short="KO" lang="ko" aria-selected="false">한국어<span aria-hidden="true">KO</span></li>
+      </ul>
+    </div>
     `;
 
 /** The search button and language picker that only the home page carries. */

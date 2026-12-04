@@ -29,6 +29,7 @@ function loadMessages() {
       registered = opts.messages;
     },
     start() {},
+    directive() {},
     setLocale() {},
     getLocale: () => 'en',
   };

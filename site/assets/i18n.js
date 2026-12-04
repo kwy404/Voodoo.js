@@ -735,22 +735,119 @@
     messages: messages,
   });
 
-  // The picker is a <select>, and v-locale is written for buttons. One listener
-  // is cheaper than four buttons in the header.
-  document.addEventListener('change', function (event) {
-    var el = event.target;
-    if (!el || !el.classList || !el.classList.contains('vd-lang')) return;
-    V.setLocale(el.value);
-    document.documentElement.setAttribute('lang', el.value);
+  // ------------------------------------------------------ language picker
+
+  /**
+   * v-lang-picker: a button that opens a listbox of the four languages, the
+   * collapsible listbox of the WAI-ARIA authoring practices. The button opens
+   * it with Enter, Space or the arrows; inside, the arrows, Home and End move,
+   * a letter jumps to the language that starts with it, Enter or Space picks,
+   * Escape and Tab close. Focus stays on the list and the option in view is
+   * named by aria-activedescendant. Picking fires a bubbling `change` on the
+   * picker, which the special dates listen for to redraw their chip.
+   */
+  V.directive('lang-picker', {
+    mounted: function (root) {
+      var button = root.querySelector('.vd-lang-button');
+      var list = root.querySelector('[role="listbox"]');
+      var options = Array.prototype.slice.call(list.querySelectorAll('[role="option"]'));
+      var active = 0;
+
+      function indexOf(value) {
+        for (var i = 0; i < options.length; i++) if (options[i].getAttribute('data-value') === value) return i;
+        return 0;
+      }
+      function highlight(i) {
+        active = (i + options.length) % options.length;
+        options.forEach(function (o, j) {
+          o.classList.toggle('is-active', j === active);
+        });
+        list.setAttribute('aria-activedescendant', options[active].id);
+        options[active].scrollIntoView({ block: 'nearest' });
+      }
+      function open() {
+        list.hidden = false;
+        button.setAttribute('aria-expanded', 'true');
+        highlight(indexOf(V.getLocale()));
+        list.focus();
+      }
+      function close(refocus) {
+        if (list.hidden) return;
+        list.hidden = true;
+        button.setAttribute('aria-expanded', 'false');
+        if (refocus) button.focus();
+      }
+      function pick(i) {
+        var value = options[i].getAttribute('data-value');
+        close(true);
+        if (value === V.getLocale()) return;
+        V.setLocale(value);
+        syncPicker();
+        root.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+
+      button.addEventListener('click', function () {
+        if (list.hidden) open();
+        else close(true);
+      });
+      button.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          open();
+          if (event.key === 'ArrowUp') highlight(active - 1);
+        }
+      });
+      list.addEventListener('keydown', function (event) {
+        var key = event.key;
+        if (key === 'ArrowDown') highlight(active + 1);
+        else if (key === 'ArrowUp') highlight(active - 1);
+        else if (key === 'Home') highlight(0);
+        else if (key === 'End') highlight(options.length - 1);
+        else if (key === 'Enter' || key === ' ') pick(active);
+        else if (key === 'Escape') close(true);
+        else if (key === 'Tab') return close(false);
+        else if (key.length === 1 && /\S/.test(key)) {
+          var letter = key.toLowerCase();
+          for (var step = 1; step <= options.length; step++) {
+            var i = (active + step) % options.length;
+            if (options[i].textContent.trim().toLowerCase().charAt(0) === letter) {
+              highlight(i);
+              break;
+            }
+          }
+        } else return;
+        event.preventDefault();
+      });
+      options.forEach(function (option, i) {
+        option.addEventListener('click', function () {
+          pick(i);
+        });
+        option.addEventListener('mousemove', function () {
+          if (active !== i) highlight(i);
+        });
+      });
+      document.addEventListener('pointerdown', function (event) {
+        if (!root.contains(event.target)) close(false);
+      });
+      list.addEventListener('focusout', function (event) {
+        if (!root.contains(event.relatedTarget)) close(false);
+      });
+    }
   });
 
   // Keep the picker, and the lang attribute, on the language actually in use,
   // including the one restored from localStorage on a later visit.
   function syncPicker() {
-    var el = document.querySelector('select.vd-lang');
-    if (!el || typeof V.getLocale !== 'function') return;
-    el.value = V.getLocale();
-    document.documentElement.setAttribute('lang', V.getLocale());
+    if (typeof V.getLocale !== 'function') return;
+    var locale = V.getLocale();
+    document.documentElement.setAttribute('lang', locale);
+    var root = document.querySelector('.vd-lang');
+    if (!root) return;
+    root.querySelectorAll('[role="option"]').forEach(function (option) {
+      var on = option.getAttribute('data-value') === locale;
+      option.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) root.querySelector('.vd-lang-current').textContent = option.getAttribute('data-short');
+    });
   }
 
   // The library tag carries `data-manual`, so nothing has rendered yet. Now that

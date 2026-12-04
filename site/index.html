@@ -79,7 +79,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css" />
-    <link rel="stylesheet" href="assets/site.css?v=1a95e390" />
+    <link rel="stylesheet" href="assets/site.css?v=c8de7db4" />
     <link rel="stylesheet" href="assets/home.css?v=a535d8e4" />
     <script src="assets/seasons.js?v=e81f3ce5" defer></script>
   </head>
@@ -112,12 +112,19 @@
       <span v-t="nav.search">Search</span>
       <kbd class="kbd kbd-xs">Ctrl K</kbd>
     </button>
-    <select class="vd-lang" aria-label="Language" v-t:aria-label="nav.language">
-      <option value="en">EN</option>
-      <option value="pt-BR">PT</option>
-      <option value="es">ES</option>
-      <option value="ko">KO</option>
-    </select>
+    <div class="vd-lang" v-lang-picker>
+      <button type="button" class="vd-lang-button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" v-t:aria-label="nav.language">
+        <svg class="vd-icon" aria-hidden="true"><use href="assets/art/icons.svg#i-globe"></use></svg>
+        <span class="vd-lang-current">EN</span>
+        <svg class="vd-lang-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <ul class="vd-lang-list" role="listbox" tabindex="-1" aria-label="Language" v-t:aria-label="nav.language" hidden>
+        <li role="option" id="vd-lang-en" data-value="en" data-short="EN" lang="en" aria-selected="true">English<span aria-hidden="true">EN</span></li>
+        <li role="option" id="vd-lang-pt-BR" data-value="pt-BR" data-short="PT" lang="pt-BR" aria-selected="false">Português (Brasil)<span aria-hidden="true">PT</span></li>
+        <li role="option" id="vd-lang-es" data-value="es" data-short="ES" lang="es" aria-selected="false">Español<span aria-hidden="true">ES</span></li>
+        <li role="option" id="vd-lang-ko" data-value="ko" data-short="KO" lang="ko" aria-selected="false">한국어<span aria-hidden="true">KO</span></li>
+      </ul>
+    </div>
     <button type="button" class="btn btn-ghost btn-sm btn-square vd-theme" v-theme-toggle aria-label="Switch between light and dark theme" v-t:aria-label="nav.theme">
       <svg class="vd-icon vd-theme-system" aria-hidden="true"><use href="assets/art/icons.svg#i-monitor"></use></svg>
       <svg class="vd-icon vd-theme-light" aria-hidden="true"><use href="assets/art/icons.svg#i-sun"></use></svg>
@@ -791,6 +798,6 @@
          untranslated keys. assets/i18n.js runs last and calls V.start(). -->
     <script src="voodoo.full.min.js" data-manual defer></script>
     <script src="assets/home.js?v=607e4fff" defer></script>
-    <script src="assets/i18n.js?v=e227425d" defer></script>
+    <script src="assets/i18n.js?v=0161a14b" defer></script>
   </body>
 </html>
