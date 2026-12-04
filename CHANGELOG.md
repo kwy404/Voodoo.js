@@ -7,6 +7,36 @@ adopts [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-04
+
+### Fixed
+
+- **A chosen theme no longer turns dark in browsers that force dark pages.** `V.theme`
+  wrote a plain `color-scheme: light` inline, which Opera GX "Force dark pages", Chromium
+  Auto Dark Mode and Samsung Internet override, so the light theme showed gray with white
+  text and the toggle looked broken. It now writes `only light` or `only dark`, and updates
+  a `<meta name="color-scheme">` when the page has one. The embeddable playground frame and
+  the `theme-toggle` template of `voodoojs-cli` do the same.
+
+### Website
+
+- A new look, a midnight tarot parlor: Cormorant Garamond and Cinzel headings, parchment in
+  light mode and aubergine in dark, gilt card frames and a tarot spread beside the spell book.
+- No browser default controls left on the site: the language picker is a listbox,
+  the selects in the examples go through the new `v-listbox` directive of the design
+  system, the store's price slider and the todo checkboxes are drawn by the page, and
+  scrollbars follow the site colours.
+- Every page opts out of forced dark, in the head script and in CSS that wins over an
+  inline value written by an older library.
+- The documentation header no longer runs past a 768px screen, the two fields of the
+  kanban editor line up, and the design system sidebar lost its stray bullets.
+
+### Changed
+
+- The workflows use the current majors of the GitHub actions (`checkout` and `setup-node`
+  v4 ran on the deprecated Node 20 runtime), and CI tests Node 18, 20, 22 and 24, every
+  version the packages claim.
+
 ## [1.1.0] - 2026-10-15
 
 ### Added
