@@ -19,6 +19,11 @@ With `system`, or when the visitor has never chosen, the attribute doesn't exist
 preference is used, read via `prefers-color-scheme`. A page nobody configured is never written to:
 including the script does not repaint your site.
 
+Once a theme is chosen, the library also writes `color-scheme: only light` or `only dark` on the
+root, and the same value on a `<meta name="color-scheme">` if the page has one. The `only` keeps
+browsers that force dark pages (Opera GX, Chromium Auto Dark Mode, Samsung Internet) from
+repainting a page the visitor just switched to light.
+
 ## In HTML
 
 ```html
@@ -89,7 +94,7 @@ exactly what `V.theme` writes, so the two never disagree:
       var r = document.documentElement;
       if (t === 'light' || t === 'dark') {
         r.setAttribute('data-theme', t);
-        r.style.colorScheme = t;
+        r.style.colorScheme = 'only ' + t;
       } else if (t === 'system') {
         r.removeAttribute('data-theme');
       }
