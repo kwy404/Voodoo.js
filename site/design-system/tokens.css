@@ -384,6 +384,14 @@
 
 /* Forced dark browsers repaint a page that does not opt out: `only` forbids it
    once the visitor has picked a theme. */
+:root {
+  color-scheme: only light !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: only dark !important;
+  }
+}
 :root[data-theme="light"] {
   color-scheme: only light !important;
 }

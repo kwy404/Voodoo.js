@@ -313,20 +313,162 @@ textarea {
   display: block;
 }
 
-/* The language picker is a native select styled as a quiet button. */
+/* The language picker: a button and a listbox, see v-lang-picker. */
 .vd-lang {
-  appearance: none;
+  position: relative;
+}
+
+.vd-lang-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
   height: var(--m-control-h-sm);
-  padding: 0 1.75rem 0 0.625rem;
+  padding: 0 0.5rem 0 0.625rem;
   border: 1px solid var(--border);
   border-radius: var(--m-radius-md);
-  background: var(--surface)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
-    no-repeat right 0.5rem center / 0.75rem;
+  background: var(--surface);
   color: var(--foreground);
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.vd-lang-button:hover {
+  border-color: color-mix(in oklch, var(--primary) 45%, var(--border));
+}
+
+.vd-lang-button:focus-visible,
+.vd-lang-list:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.vd-lang-button .vd-icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted-foreground);
+}
+
+.vd-lang-chevron {
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--muted-foreground);
+  transition: transform 0.15s;
+}
+
+.vd-lang-button[aria-expanded='true'] .vd-lang-chevron {
+  transform: rotate(180deg);
+}
+
+.vd-lang-list {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 13rem;
+  margin: 0;
+  padding: 0.375rem;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--m-radius-lg);
+  background: var(--surface);
+  box-shadow:
+    0 1px 0 0 color-mix(in oklch, white 20%, transparent) inset,
+    0 18px 40px -12px oklch(0.2 0.1 288 / 0.35);
+  animation: vd-pop 0.14s ease-out;
+}
+
+.vd-lang-list[hidden] {
+  display: none;
+}
+
+.vd-lang-list [role='option'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: relative;
+  padding: 0.5rem 0.625rem 0.5rem 1.375rem;
+  border-radius: var(--m-radius-md);
+  font-size: 0.875rem;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.vd-lang-list [role='option'] span {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--muted-foreground);
+}
+
+.vd-lang-list [role='option'].is-active {
+  background: color-mix(in oklch, var(--primary) 14%, transparent);
+}
+
+.vd-lang-list [role='option'][aria-selected='true'] {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.vd-lang-list [role='option'][aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: calc(50% - 0.1875rem);
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@keyframes vd-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-lang-list {
+    animation: none;
+  }
+}
+
+/* Scrollbars in the site's colours, never the browser default: thin, on a
+   transparent track, with a thumb that darkens under the pointer. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklch, var(--primary) 38%, var(--border)) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--primary) 38%, var(--border)) padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklch, var(--primary) 65%, var(--border)) padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 /* -------------------------------------------------------------------------
@@ -652,9 +794,18 @@ html:root {
 /* -------------------------------------------------------------------------
    Forced dark browsers. Opera GX "Force dark pages", Chromium Auto Dark Mode
    and Samsung Internet repaint any page that does not opt out, so the light
-   theme turned gray with white text. `only` forbids that once a theme is set,
+   theme turned gray with white text. `only` forbids that, for the system theme
+   and for a chosen one,
    and !important wins over a plain value an older library writes inline.
    ------------------------------------------------------------------------- */
+:root {
+  color-scheme: only light !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: only dark !important;
+  }
+}
 :root[data-theme='light'] {
   color-scheme: only light !important;
 }
