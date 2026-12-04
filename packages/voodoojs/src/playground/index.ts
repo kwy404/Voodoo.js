@@ -125,7 +125,7 @@ export const DEFAULT_SANDBOX = 'allow-scripts allow-forms allow-modals allow-pop
 export const DEFAULT_CSS =
   ':root{color-scheme:light;--bg:#fff;--text:#14111f;--muted:#6b6580;--border:#d9d2e8;' +
   '--accent:#6d3bf5;--danger:#c0264b}' +
-  ':root[data-theme="dark"]{color-scheme:dark;--bg:#14111f;--text:#f4f1fb;--muted:#a9a2c4;' +
+  ':root[data-theme="light"]{color-scheme:only light}:root[data-theme="dark"]{color-scheme:only dark;--bg:#14111f;--text:#f4f1fb;--muted:#a9a2c4;' +
   '--border:#3a3358;--accent:#9b7bff;--danger:#ff7a93}' +
   '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;' +
   '--bg:#14111f;--text:#f4f1fb;--muted:#a9a2c4;--border:#3a3358;--accent:#9b7bff;--danger:#ff7a93}}' +
@@ -182,7 +182,7 @@ function bridgeScript(channel: string, run: number, runtime: string, showErrors:
     'addEventListener("message",function(e){var d=e.data;if(e.source!==parent||!d||' +
     'd.voodooPlayground!==S.c||d.type!=="theme")return;' +
     'if(d.theme==="light"||d.theme==="dark"){root.setAttribute("data-theme",d.theme);' +
-    'root.style.colorScheme=d.theme;}else{root.removeAttribute("data-theme");root.style.colorScheme="";}});' +
+    'root.style.colorScheme="only "+d.theme;}else{root.removeAttribute("data-theme");root.style.colorScheme="";}});' +
     // A resource that fails to load fires `error` on its element, without
     // bubbling, so only a capturing listener on the window sees it.
     'addEventListener("error",function(e){var t=e.target;' +
@@ -236,7 +236,7 @@ export function previewDocument(
 
   const rootAttributes =
     ` lang="${attribute(options.lang || 'en')}"` +
-    (theme ? ` data-theme="${theme}" style="color-scheme:${theme}"` : '');
+    (theme ? ` data-theme="${theme}" style="color-scheme:only ${theme}"` : '');
 
   return `<!doctype html><html${rootAttributes}><head>${head}</head><body>${String(code ?? '')}</body></html>`;
 }
