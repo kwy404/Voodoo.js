@@ -427,6 +427,18 @@
     if (start && start.hasAttribute && start.hasAttribute('data-reveal')) start.classList.add('is-in');
   })();
 
+  // The header condenses once the page has scrolled past the first few pixels.
+  (function condense() {
+    var root = document.documentElement;
+    var on = false;
+    function check() {
+      var next = window.scrollY > 24;
+      if (next !== on) root.classList.toggle('is-scrolled', (on = next));
+    }
+    window.addEventListener('scroll', check, { passive: true });
+    check();
+  })();
+
   // The counts come from the running library rather than from a number typed
   // here, so they cannot drift from the release.
   V.data({

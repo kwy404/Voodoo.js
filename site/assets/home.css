@@ -538,3 +538,127 @@
     transition: none;
   }
 }
+
+/* ------------------------------------------------------- the reading */
+
+/* A beam of candle light falls on the book from above. */
+.vd-book-wrap::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: -12rem;
+  width: min(70rem, 120%);
+  height: 42rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background:
+    conic-gradient(from 180deg at 50% 0%, transparent 160deg, color-mix(in oklch, var(--gilt-hi) 22%, transparent) 180deg, transparent 200deg),
+    radial-gradient(40rem 18rem at 50% 30%, color-mix(in oklch, var(--primary) 22%, transparent), transparent 70%);
+  filter: blur(18px);
+  opacity: 0.9;
+}
+
+.vd-book {
+  border-color: var(--vd-card-frame);
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--gilt) 18%, transparent),
+    0 0 0 7px color-mix(in oklab, var(--primary) 8%, transparent),
+    0 40px 80px -40px color-mix(in oklch, var(--primary) 60%, transparent),
+    var(--m-shadow-xl);
+}
+
+.vd-spread {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .vd-spread {
+    display: block;
+    position: absolute;
+    z-index: 0;
+    left: 1.5rem;
+    top: -10.2rem;
+    width: 16.25rem;
+    height: auto;
+    filter: drop-shadow(0 14px 22px oklch(0.25 0.12 300 / 0.35));
+  }
+}
+
+.vd-spread .sp-face-a { stop-color: oklch(0.99 0.02 85); }
+.vd-spread .sp-face-b { stop-color: oklch(0.92 0.045 78); }
+.vd-spread .sp-gilt-a { stop-color: oklch(0.6 0.12 70); }
+.vd-spread .sp-gilt-b { stop-color: oklch(0.86 0.12 88); }
+.vd-spread .sp-sigil,
+.vd-spread .sp-wand {
+  fill: none;
+  stroke: oklch(0.42 0.2 292);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vd-spread .sp-wand {
+  stroke-width: 4;
+  stroke: oklch(0.32 0.08 300);
+}
+.vd-spread .sp-spark { fill: oklch(0.8 0.16 75); }
+.vd-spread .sp-moon { fill: oklch(0.5 0.2 292); }
+.vd-spread .sp-label {
+  font-family: var(--font-engraved);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-anchor: middle;
+  fill: oklch(0.5 0.11 70);
+}
+.vd-spread .sp-wax { fill: oklch(0.96 0.03 85); stroke: oklch(0.8 0.05 80); }
+.vd-spread .sp-drip { fill: none; stroke: oklch(0.85 0.04 80); stroke-width: 2; stroke-linecap: round; }
+.vd-spread .sp-dish { fill: oklch(0.7 0.12 75); }
+
+:root[data-theme='dark'] .vd-spread .sp-face-a { stop-color: oklch(0.3 0.08 300); }
+:root[data-theme='dark'] .vd-spread .sp-face-b { stop-color: oklch(0.2 0.06 296); }
+:root[data-theme='dark'] .vd-spread .sp-sigil { stroke: oklch(0.85 0.12 85); }
+:root[data-theme='dark'] .vd-spread .sp-wand { stroke: oklch(0.8 0.06 300); }
+:root[data-theme='dark'] .vd-spread .sp-moon { fill: oklch(0.82 0.1 88); }
+:root[data-theme='dark'] .vd-spread .sp-label { fill: oklch(0.82 0.11 85); }
+:root[data-theme='dark'] .vd-spread .sp-wax { fill: oklch(0.88 0.03 85); stroke: oklch(0.7 0.05 80); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .vd-spread .sp-face-a { stop-color: oklch(0.3 0.08 300); }
+  :root:not([data-theme='light']) .vd-spread .sp-face-b { stop-color: oklch(0.2 0.06 296); }
+  :root:not([data-theme='light']) .vd-spread .sp-sigil { stroke: oklch(0.85 0.12 85); }
+  :root:not([data-theme='light']) .vd-spread .sp-wand { stroke: oklch(0.8 0.06 300); }
+  :root:not([data-theme='light']) .vd-spread .sp-moon { fill: oklch(0.82 0.1 88); }
+  :root:not([data-theme='light']) .vd-spread .sp-label { fill: oklch(0.82 0.11 85); }
+  :root:not([data-theme='light']) .vd-spread .sp-wax { fill: oklch(0.88 0.03 85); stroke: oklch(0.7 0.05 80); }
+}
+
+/* The flame flickers and the top card floats a little. */
+@keyframes sp-flicker {
+  0%, 100% { transform: scale(1, 1); }
+  40% { transform: scale(0.92, 1.08) translateX(0.4px); }
+  70% { transform: scale(1.05, 0.95) translateX(-0.4px); }
+}
+@keyframes sp-breathe {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+@keyframes sp-lift {
+  0%, 100% { transform: translate(80px, 24px); }
+  50% { transform: translate(80px, 18px); }
+}
+.vd-spread .sp-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sp-flicker 1.6s ease-in-out infinite;
+}
+.vd-spread .sp-candle-glow { animation: sp-breathe 3.2s ease-in-out infinite; }
+.vd-spread .sp-card-top { animation: sp-lift 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-spread .sp-flame,
+  .vd-spread .sp-candle-glow,
+  .vd-spread .sp-card-top {
+    animation: none;
+  }
+}

@@ -77,10 +77,10 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Fira+Code:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css" />
-    <link rel="stylesheet" href="assets/site.css?v=c8de7db4" />
-    <link rel="stylesheet" href="assets/home.css?v=a535d8e4" />
+    <link rel="stylesheet" href="assets/site.css?v=c782ca26" />
+    <link rel="stylesheet" href="assets/home.css?v=17bffa06" />
     <script src="assets/seasons.js?v=e81f3ce5" defer></script>
   </head>
 
@@ -176,6 +176,59 @@
 
             <!-- ============================================ the spell book -->
             <div class="vd-book-wrap relative mt-24 lg:mt-12">
+              <!-- The reading: three cards fanned on the table, left of the book,
+                   with a candle. Inline so it follows the theme's colours. -->
+              <svg class="vd-spread" viewBox="0 0 260 190" width="260" height="190" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="sp-face" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" class="sp-face-a" />
+                    <stop offset="1" class="sp-face-b" />
+                  </linearGradient>
+                  <linearGradient id="sp-gilt" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" class="sp-gilt-a" />
+                    <stop offset=".5" class="sp-gilt-b" />
+                    <stop offset="1" class="sp-gilt-a" />
+                  </linearGradient>
+                  <radialGradient id="sp-flame" cx=".5" cy=".7" r=".6">
+                    <stop offset="0" stop-color="#fffbe8" />
+                    <stop offset=".5" stop-color="#ffc24a" />
+                    <stop offset="1" stop-color="#ff7a3d" />
+                  </radialGradient>
+                  <radialGradient id="sp-glow" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="#ffb347" stop-opacity=".55" />
+                    <stop offset="1" stop-color="#ffb347" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <ellipse cx="214" cy="70" rx="46" ry="46" fill="url(#sp-glow)" class="sp-candle-glow" />
+                <g class="sp-card" transform="translate(28 46) rotate(-16 40 62)">
+                  <rect width="80" height="124" rx="8" fill="url(#sp-face)" stroke="url(#sp-gilt)" stroke-width="2" />
+                  <rect x="6" y="6" width="68" height="112" rx="5" fill="none" stroke="url(#sp-gilt)" stroke-width=".9" opacity=".8" />
+                  <path d="M40 30c-9 0-13 4-13 11v4c0 3-2 6-6 6 4 0 6 3 6 6v4c0 7 4 11 13 11" transform="translate(-4 0)" class="sp-sigil" />
+                  <path d="M40 30c9 0 13 4 13 11v4c0 3 2 6 6 6-4 0-6 3-6 6v4c0 7-4 11-13 11" transform="translate(4 0)" class="sp-sigil" />
+                  <text x="40" y="108" class="sp-label">II</text>
+                </g>
+                <g class="sp-card" transform="translate(132 40) rotate(14 40 62)">
+                  <rect width="80" height="124" rx="8" fill="url(#sp-face)" stroke="url(#sp-gilt)" stroke-width="2" />
+                  <rect x="6" y="6" width="68" height="112" rx="5" fill="none" stroke="url(#sp-gilt)" stroke-width=".9" opacity=".8" />
+                  <path d="M52 34a22 22 0 1 0 0 40 17 17 0 1 1 0-40Z" class="sp-moon" />
+                  <path d="M58 30v8M54 34h8" class="sp-sigil" />
+                  <text x="40" y="108" class="sp-label">XVIII</text>
+                </g>
+                <g class="sp-card sp-card-top" transform="translate(80 24)">
+                  <rect width="84" height="130" rx="8" fill="url(#sp-face)" stroke="url(#sp-gilt)" stroke-width="2.2" />
+                  <rect x="6" y="6" width="72" height="118" rx="5" fill="none" stroke="url(#sp-gilt)" stroke-width=".9" opacity=".8" />
+                  <path d="M24 92 58 40" class="sp-wand" />
+                  <path d="M58 40l4-6M60 28v6M57 31h6M66 40h5M63 46l4 3M50 36l-3-5" class="sp-sigil" />
+                  <circle cx="58" cy="40" r="3.4" class="sp-spark" />
+                  <text x="42" y="114" class="sp-label">I</text>
+                </g>
+                <g class="sp-candle" transform="translate(206 70)">
+                  <path d="M8 0c6 8 6 15 0 21-6-6-6-13 0-21Z" fill="url(#sp-flame)" class="sp-flame" />
+                  <rect x="2" y="22" width="12" height="64" rx="3" class="sp-wax" />
+                  <path d="M2 30c3 2 5-1 6 3s3 2 6 0" class="sp-drip" />
+                  <rect x="-6" y="84" width="28" height="6" rx="3" class="sp-dish" />
+                </g>
+              </svg>
               <img class="vd-vudu vd-float when-light" data-vudu src="assets/brand/vudu/vudu.svg" alt="" width="168" height="168" />
               <img class="vd-vudu vd-float when-dark" data-vudu src="assets/brand/vudu/vudu-dark.svg" alt="" width="168" height="168" />
 
@@ -797,7 +850,7 @@
          registered before the first render, otherwise the page flashes
          untranslated keys. assets/i18n.js runs last and calls V.start(). -->
     <script src="voodoo.full.min.js" data-manual defer></script>
-    <script src="assets/home.js?v=607e4fff" defer></script>
+    <script src="assets/home.js?v=5a0ac8ee" defer></script>
     <script src="assets/i18n.js?v=0161a14b" defer></script>
   </body>
 </html>
