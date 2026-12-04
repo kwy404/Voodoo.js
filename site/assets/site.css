@@ -295,21 +295,21 @@ textarea {
 }
 
 /* -------------------------------------------------------------------------
-   4. The theme toggle: system, light, dark
+   4. The theme toggle: light and dark
 
-   v-theme-toggle.cycle writes the current choice on the button as
-   data-voodoo-theme-mode. Until it does, the system icon stands in.
+   v-theme-toggle writes the theme on screen on the button as
+   data-voodoo-theme. Until it does, the light icon stands in.
    ------------------------------------------------------------------------- */
 
+.vd-theme .vd-theme-system,
 .vd-theme .vd-theme-light,
-.vd-theme .vd-theme-dark,
-.vd-theme[data-voodoo-theme-mode='light'] .vd-theme-system,
-.vd-theme[data-voodoo-theme-mode='dark'] .vd-theme-system {
+.vd-theme .vd-theme-dark {
   display: none;
 }
 
-.vd-theme[data-voodoo-theme-mode='light'] .vd-theme-light,
-.vd-theme[data-voodoo-theme-mode='dark'] .vd-theme-dark {
+.vd-theme[data-voodoo-theme='light'] .vd-theme-light,
+.vd-theme[data-voodoo-theme='dark'] .vd-theme-dark,
+.vd-theme:not([data-voodoo-theme]) .vd-theme-light {
   display: block;
 }
 

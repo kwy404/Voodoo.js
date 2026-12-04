@@ -369,10 +369,10 @@
     var tema = temaAtual();
     var botao = document.getElementById('doc-tema');
     if (botao) {
-      var proximo = MODOS[(MODOS.indexOf(modo) + 1) % MODOS.length];
-      var rotulo =
-        'Theme: ' + (modo === 'system' ? 'system (' + tema + ')' : modo) + '. Switch to ' + proximo;
+      var rotulo = 'Switch to the ' + (tema === 'dark' ? 'light' : 'dark') + ' theme';
+      botao.setAttribute('data-voodoo-theme', tema);
       botao.setAttribute('data-voodoo-theme-mode', modo);
+      botao.setAttribute('aria-pressed', String(tema === 'dark'));
       botao.setAttribute('aria-label', rotulo);
       botao.setAttribute('title', rotulo);
     }
@@ -756,7 +756,7 @@
         '<div class="navbar-end">' +
         '<button type="button" class="btn btn-outline btn-sm gap-2 text-muted-foreground docs-search-btn" data-abrir-busca aria-haspopup="dialog" aria-label="Search the documentation, Ctrl plus K">' +
         icone('search') + '<span class="docs-search-label">Search</span><kbd class="kbd kbd-xs">Ctrl K</kbd></button>' +
-        '<button type="button" class="btn btn-ghost btn-sm btn-square vd-theme" id="doc-tema" aria-label="Change theme: system, light or dark">' +
+        '<button type="button" class="btn btn-ghost btn-sm btn-square vd-theme" id="doc-tema" aria-label="Switch between light and dark theme">' +
         icone('monitor', 'vd-theme-system') + icone('sun', 'vd-theme-light') + icone('moon', 'vd-theme-dark') +
         '</button>' +
         '<a class="btn btn-ghost btn-sm btn-square hidden sm:inline-flex" href="' + GITHUB + '" aria-label="Voodoo.js on GitHub">' + icone('github') + '</a>' +
@@ -769,7 +769,7 @@
     });
 
     topo.querySelector('#doc-tema').addEventListener('click', function () {
-      aplicarModo(MODOS[(MODOS.indexOf(modoAtual()) + 1) % MODOS.length]);
+      aplicarModo(temaAtual() === 'dark' ? 'light' : 'dark');
     });
     return topo;
   }

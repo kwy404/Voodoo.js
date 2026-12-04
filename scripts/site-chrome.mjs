@@ -63,7 +63,7 @@ const ta = (on, key) => (on ? ` v-t:aria-label="${key}"` : '');
  * The header.
  *
  * `extra` is markup placed before the theme toggle (the home page puts its
- * search and language picker there). The theme toggle is v-theme-toggle.cycle,
+ * search and language picker there). The theme toggle is v-theme-toggle (light and dark),
  * so the page must load the library; the documentation shell, which does not,
  * implements the same button by hand.
  */
@@ -86,7 +86,7 @@ export function header({ prefix: p = '', current = '', i18n = false, extra = '' 
       ${links('')}
   </nav>
   <div class="navbar-end">
-    ${extra}<button type="button" class="btn btn-ghost btn-sm btn-square vd-theme" v-theme-toggle.cycle aria-label="Change theme: system, light or dark"${ta(i18n, 'nav.theme')}>
+    ${extra}<button type="button" class="btn btn-ghost btn-sm btn-square vd-theme" v-theme-toggle aria-label="Switch between light and dark theme"${ta(i18n, 'nav.theme')}>
       ${icon(p, 'monitor', 'vd-icon vd-theme-system')}
       ${icon(p, 'sun', 'vd-icon vd-theme-light')}
       ${icon(p, 'moon', 'vd-icon vd-theme-dark')}
