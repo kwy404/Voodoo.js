@@ -38,6 +38,12 @@
   :root[data-theme='light'] { color-scheme: only light !important; }
   :root[data-theme='dark'] { color-scheme: only dark !important; }
 
+  /* Scrollbars in the page's colours, never the browser default. */
+  * { scrollbar-width: thin; scrollbar-color: rgb(124 92 255 / 0.45) transparent; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 999px; background: rgb(124 92 255 / 0.45) padding-box; }
+
   /* ==================================================================
      Example: todo list
 
@@ -377,13 +383,44 @@
     min-width: 0;
   }
 
+  /* A real checkbox, drawn by the page instead of the browser. */
   .td-check {
+    -webkit-appearance: none;
+    appearance: none;
     flex: none;
-    width: 17px;
-    height: 17px;
+    display: grid;
+    place-content: center;
+    width: 19px;
+    height: 19px;
     margin: 0;
-    accent-color: var(--accent);
+    border: 1.5px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+    border-radius: 6px;
+    background: var(--bg);
     cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+  .td-check::after {
+    content: "";
+    width: 9px;
+    height: 5px;
+    border: solid #fff;
+    border-width: 0 0 2px 2px;
+    transform: translateY(-1px) rotate(-45deg) scale(0);
+    transition: transform 0.15s ease-out;
+  }
+  .td-check:checked {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  .td-check:checked::after {
+    transform: translateY(-1px) rotate(-45deg) scale(1);
+  }
+  .td-check:hover {
+    border-color: var(--accent);
+  }
+  .td-check:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 
   .td-text {
