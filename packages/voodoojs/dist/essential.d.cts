@@ -1,4 +1,4 @@
-import { c as core, V as VoodooCollection } from './query-BWXkNEYv.cjs';
+import { c as core, V as VoodooCollection } from './query-Y1SQg7lP.cjs';
 import './http.cjs';
 import './utils.cjs';
 import './reactivity.cjs';

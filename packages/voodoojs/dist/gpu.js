@@ -1,11 +1,11 @@
-import { supported, clock, shared, gpu, surface, effect, frameLoop, frame } from './chunk-VBTSOUQT.js';
-export { clock, compute, describeWgslType, destroy, effect, findEntry, flattenValue, frame, frameLoop, gpu, inferStruct, init, packStruct, reflectBindings, reflectEntries, reflectStructs, reflectWgsl, resetShared, shared, splitTopLevel, stripWgslComments, supported, surface, target, uniforms, writeField, writeStruct } from './chunk-VBTSOUQT.js';
-import { http } from './chunk-W6YXNQOR.js';
-import { originalAttributes, destroy } from './chunk-JFONGCKT.js';
-import { handleError } from './chunk-KDGAQXSC.js';
-import { warn, describeElement } from './chunk-7G7ODGPX.js';
-import { defineDirective } from './chunk-6H6ONP4J.js';
-import './chunk-RALP6OAD.js';
+import { supported, clock, shared, gpu, surface, effect, frameLoop, frame } from './chunk-FEYTC273.js';
+export { clock, compute, describeWgslType, destroy, effect, findEntry, flattenValue, frame, frameLoop, gpu, inferStruct, init, packStruct, reflectBindings, reflectEntries, reflectStructs, reflectWgsl, resetShared, shared, splitTopLevel, stripWgslComments, supported, surface, target, uniforms, writeField, writeStruct } from './chunk-FEYTC273.js';
+import { http } from './chunk-JDAV5NRN.js';
+import { originalAttributes, destroy } from './chunk-BE2ASWWS.js';
+import { handleError } from './chunk-I2N6KFR5.js';
+import { warn, describeElement } from './chunk-LOFJNCFR.js';
+import { defineDirective } from './chunk-RRPE43GX.js';
+import './chunk-MK3DFVRB.js';
 import './chunk-A5WGPDRA.js';
 
 /**

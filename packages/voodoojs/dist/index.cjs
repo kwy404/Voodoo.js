@@ -2856,7 +2856,10 @@ var theme = {
     const root = document.documentElement;
     if (value === "system") root.removeAttribute("data-theme");
     else root.setAttribute("data-theme", value);
-    root.style.colorScheme = this.resolved;
+    const scheme = `only ${this.resolved}`;
+    root.style.colorScheme = scheme;
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) meta.setAttribute("content", scheme);
     notifyTheme();
   },
   /**

@@ -61,5 +61,5 @@ function usePlugin(V, plugin, options) {
 }
 
 export { PRIORITY, components, config, defineDirective, directives, normalizeComponentName, usePlugin };
-//# sourceMappingURL=chunk-6H6ONP4J.js.map
-//# sourceMappingURL=chunk-6H6ONP4J.js.map
+//# sourceMappingURL=chunk-RRPE43GX.js.map
+//# sourceMappingURL=chunk-RRPE43GX.js.map

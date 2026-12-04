@@ -1,5 +1,5 @@
-import { handleError } from './chunk-KDGAQXSC.js';
-import { warn } from './chunk-7G7ODGPX.js';
+import { handleError } from './chunk-I2N6KFR5.js';
+import { warn } from './chunk-LOFJNCFR.js';
 
 /**
  * Voodoo.js v1.1.0
@@ -1192,5 +1192,5 @@ var gpu = {
 };
 
 export { clock, compute, describeWgslType, destroy, effect, findEntry, flattenValue, frame, frameLoop, gpu, inferStruct, init, packStruct, reflectBindings, reflectEntries, reflectStructs, reflectWgsl, resetShared, shared, splitTopLevel, stripWgslComments, supported, surface, target, uniforms, writeField, writeStruct };
-//# sourceMappingURL=chunk-VBTSOUQT.js.map
-//# sourceMappingURL=chunk-VBTSOUQT.js.map
+//# sourceMappingURL=chunk-FEYTC273.js.map
+//# sourceMappingURL=chunk-FEYTC273.js.map
