@@ -1,5 +1,5 @@
 /**
- * Voodoo.js v1.0.0
+ * Voodoo.js v1.1.0
  * JavaScript feels like magic.
  * (c) 2026 Voodoo.js contributors. MIT License.
  */
@@ -149,7 +149,7 @@ var VoodooPlayground = (() => {
   }
 
   // src/playground/index.ts
-  var PINNED_RUNTIME = "https://cdn.jsdelivr.net/npm/voodoojs@1.0.0/dist/voodoo.full.min.js";
+  var PINNED_RUNTIME = "https://cdn.jsdelivr.net/npm/voodoojs@1.1.0/dist/voodoo.full.min.js";
   var CDN_RUNTIME = true ? PINNED_RUNTIME.replace(/@[\d.]+\//, `@${"1.1.0"}/`) : PINNED_RUNTIME;
   var ownScript = typeof document !== "undefined" && document.currentScript ? document.currentScript.src || "" : "";
   function defaultRuntime(scriptUrl = ownScript) {

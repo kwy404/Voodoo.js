@@ -1,9 +1,9 @@
-import { warnOnce } from './chunk-IHL3M2A2.js';
-import { parseDuration } from './chunk-22SCIQQX.js';
-import { __publicField } from './chunk-I7ECQM6Y.js';
+import { warnOnce } from './chunk-7G7ODGPX.js';
+import { parseDuration } from './chunk-RALP6OAD.js';
+import { __publicField } from './chunk-A5WGPDRA.js';
 
 /**
- * Voodoo.js v1.0.0
+ * Voodoo.js v1.1.0
  * JavaScript feels like magic.
  * (c) 2026 Voodoo.js contributors. MIT License.
  */
@@ -444,5 +444,5 @@ var http = {
 };
 
 export { HttpError, clearCache, flushOfflineQueue, http, request };
-//# sourceMappingURL=chunk-LKL4O7ZD.js.map
-//# sourceMappingURL=chunk-LKL4O7ZD.js.map
+//# sourceMappingURL=chunk-W6YXNQOR.js.map
+//# sourceMappingURL=chunk-W6YXNQOR.js.map

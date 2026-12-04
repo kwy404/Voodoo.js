@@ -1,15 +1,15 @@
-import { core, sound, hotkey, palette, registerMask, unmask, applyMask, masks, mask, clearErrors, showFieldError, showFormErrors, messages, serializeForm, validate, validator, dialog, prompt, confirm, alert, modal, VoodooCollection, fromHtml, ready2, query, setAppHost } from './chunk-JVHUSDSR.js';
-import './chunk-Z7IHVPPQ.js';
-import './chunk-LKL4O7ZD.js';
-import { magic } from './chunk-USL65OFD.js';
-import './chunk-HFGBXDJZ.js';
-import './chunk-IHL3M2A2.js';
-import './chunk-WM5AQ4SD.js';
-import './chunk-22SCIQQX.js';
-import './chunk-I7ECQM6Y.js';
+import { core, sound, hotkey, palette, registerMask, unmask, applyMask, masks, mask, clearErrors, showFieldError, showFormErrors, messages, serializeForm, validate, validator, dialog, prompt, confirm, alert, modal, VoodooCollection, fromHtml, ready2, query, setAppHost } from './chunk-E5TAVEI6.js';
+import './chunk-RIRBJRZR.js';
+import './chunk-W6YXNQOR.js';
+import { magic } from './chunk-JFONGCKT.js';
+import './chunk-KDGAQXSC.js';
+import './chunk-7G7ODGPX.js';
+import './chunk-6H6ONP4J.js';
+import './chunk-RALP6OAD.js';
+import './chunk-A5WGPDRA.js';
 
 /**
- * Voodoo.js v1.0.0
+ * Voodoo.js v1.1.0
  * JavaScript feels like magic.
  * (c) 2026 Voodoo.js contributors. MIT License.
  */
