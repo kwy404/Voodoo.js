@@ -91,7 +91,7 @@ export function header({ prefix: p = '', current = '', i18n = false, extra = '' 
       ${icon(p, 'sun', 'vd-icon vd-theme-light')}
       ${icon(p, 'moon', 'vd-icon vd-theme-dark')}
     </button>
-    <a class="btn btn-ghost btn-sm btn-square hidden sm:inline-flex" href="${GITHUB}" aria-label="Voodoo.js on GitHub">${icon(p, 'github')}</a>
+    <a class="btn btn-ghost btn-sm btn-square hidden sm:inline-flex" href="https://github.com/sponsors/kwy404" rel="noopener" aria-label="Sponsor" title="Sponsor"><svg class="vd-icon" viewBox="0 0 24 24" style="fill:#ea4aaa;stroke:none" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.2 0 4 1.2 5.4 3.1 1.4-1.9 3.2-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></a><a class="btn btn-ghost btn-sm btn-square hidden sm:inline-flex" href="${GITHUB}" aria-label="Voodoo.js on GitHub">${icon(p, 'github')}</a>
     <details class="navbar-mobile">
       <summary class="navbar-burger" aria-label="Menu"${ta(i18n, 'nav.menu')}></summary>
       <nav class="navbar-mobile-panel" aria-label="Mobile">
